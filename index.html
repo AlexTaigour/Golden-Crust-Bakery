@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Crust Bakery — Cakes, Breads &amp; Pastries in Janakpur</title>
+<meta name="description" content="Golden Crust Bakery, Janakpur — fresh-baked cakes, breads and pastries every morning, plus custom cakes made to order. Demo website: all prices are samples.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&family=Playfair+Display+SC:wght@700;900&display=swap');
+
+/* ---- Design tokens: one primary (amber/brown) in 10 shades, one neutral scale ---- */
+:root{
+  --primary-50:#FFFBEB; --primary-100:#FEF3C7; --primary-200:#FDE68A; --primary-300:#FCD34D;
+  --primary-400:#F59E0B; --primary-500:#D97706; --primary-600:#B45309; --primary-700:#92400E;
+  --primary-800:#78350F; --primary-900:#451A03;
+  --neutral-50:#FAFAF9; --neutral-100:#F5F5F4; --neutral-200:#E7E5E4; --neutral-300:#D6D3D1;
+  --neutral-400:#A8A29E; --neutral-500:#78716C; --neutral-600:#57534E; --neutral-700:#44403C;
+  --neutral-800:#292524; --neutral-900:#1C1917;
+  --success-100:#DCFCE7; --success-500:#16A34A; --success-700:#15803D;
+  --warning-100:#FEF3C7; --warning-500:#D97706; --warning-700:#92400E;
+  --error-100:#FEE2E2; --error-500:#DC2626; --error-700:#B91C1C;
+  --bg:var(--primary-100); --surface:#FFFFFF; --text:var(--primary-800);
+  --text-strong:var(--primary-900); --muted:var(--neutral-600); --border:var(--primary-200);
+  --radius:14px; --radius-lg:22px;
+  --font-display:'Playfair Display SC', Georgia, 'Times New Roman', serif;
+  --font-body:'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem}
+img,svg{display:block;max-width:100%}
+a{color:var(--primary-700)}
+h1,h2,h3{font-family:var(--font-display);color:var(--text-strong);line-height:1.15}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+h3{font-size:1.15rem}
+p{margin-bottom:.6rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-600)}
+:focus-visible{outline:3px solid var(--primary-500);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--primary-700);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+
+/* ---- Header / wordmark (Lesson 7: the word IS the logo) ---- */
+header.site{position:sticky;top:0;z-index:50;background:var(--primary-50);border-bottom:2px solid var(--primary-200)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto}
+.wordmark{font-family:var(--font-display);font-weight:900;font-size:clamp(1.15rem,4vw,1.6rem);letter-spacing:.02em;color:var(--primary-900);text-decoration:none;line-height:1;white-space:nowrap}
+.wordmark .o-cake{color:var(--primary-600)}
+.wordmark small{display:block;font-family:var(--font-body);font-size:.62rem;font-weight:800;letter-spacing:.32em;color:var(--primary-600);margin-top:3px}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{font-weight:700;font-size:.92rem;color:var(--primary-800);text-decoration:none;padding:8px 10px;border-radius:8px}
+nav.main a:hover{background:var(--primary-200)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary-700);color:#fff;font-weight:800;font-size:1rem;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid var(--primary-700);cursor:pointer;transition:background .2s ease,transform .2s ease}
+.btn:hover{background:var(--primary-600);border-color:var(--primary-600)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--primary-700)}
+.btn.ghost:hover{background:var(--primary-200)}
+.btn svg{flex:none}
+.header-cta{display:none}
+@media(min-width:900px){.header-cta{display:inline-flex}}
+
+/* ---- Hero: one focal point (Lesson 6) ---- */
+.hero{padding:56px 0 48px;background:linear-gradient(180deg,var(--primary-50) 0%,var(--primary-100) 100%)}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}}
+.hero h1{font-size:clamp(2.1rem,7vw,3.4rem);margin:12px 0 14px}
+.hero h1 em{font-style:italic;color:var(--primary-600)}
+.hero p.lede{font-size:1.12rem;color:var(--text);max-width:34rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero-note{margin-top:16px;font-size:.9rem;color:var(--muted)}
+.hero-note strong{color:var(--primary-700)}
+.hero-art{background:var(--primary-200);border-radius:var(--radius-lg);padding:28px 20px 8px;position:relative;overflow:hidden}
+.hero-art .tape{position:absolute;top:14px;left:-40px;right:-40px;transform:rotate(-3deg);background:var(--primary-700);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.22em;text-align:center;padding:6px 0;text-transform:uppercase}
+.hero-art svg{width:100%;height:auto;margin:0 auto}
+.hero-art figcaption{text-align:center;font-size:.85rem;font-weight:700;color:var(--primary-700);padding:10px 0 14px}
+
+/* ---- Proof strip: credible numbers, once only ---- */
+.proof{background:var(--primary-700);color:#fff}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:26px 20px;text-align:center}
+.proof b{display:block;font-family:var(--font-display);font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.1}
+.proof span{font-size:.85rem;opacity:.92}
+@media(max-width:560px){.proof-grid{grid-template-columns:1fr;gap:18px}}
+
+/* ---- Sections ---- */
+section{padding:56px 0}
+section.alt{background:var(--surface)}
+.sec-head{max-width:640px;margin-bottom:28px}
+.sec-head h2{margin:8px 0 8px}
+.sec-head p{color:var(--muted)}
+
+/* Daily fresh */
+.fresh-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.fresh-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.fresh-grid{grid-template-columns:repeat(4,1fr)}}
+.fresh-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:20px}
+.fresh-card .icon{width:52px;height:52px;border-radius:50%;background:var(--primary-100);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.fresh-card .icon svg{width:28px;height:28px;stroke:var(--primary-700)}
+.fresh-card h3{margin-bottom:4px}
+.fresh-card p{font-size:.93rem;color:var(--muted);margin-bottom:10px}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--primary-100);color:var(--primary-700);border-radius:999px;padding:4px 10px}
+.tag.hot{background:var(--error-100);color:var(--error-700)}
+
+/* Menu */
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.menu-tabs button{font-family:var(--font-body);font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:999px;border:2px solid var(--primary-300);background:var(--surface);color:var(--primary-800);cursor:pointer;transition:background .2s ease}
+.menu-tabs button:hover{background:var(--primary-100)}
+.menu-tabs button[aria-selected="true"]{background:var(--primary-700);border-color:var(--primary-700);color:#fff}
+.menu-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+.menu-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.menu-card .swatch{height:8px;border-radius:99px;margin-bottom:14px;background:linear-gradient(90deg,var(--primary-300),var(--primary-500),var(--primary-700))}
+.menu-card h3{margin-bottom:4px}
+.menu-card p{font-size:.93rem;color:var(--muted);flex:1}
+.menu-card .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px dashed var(--primary-200)}
+.price{font-weight:800;font-size:1.15rem;color:var(--primary-700)}
+.price small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.serve{font-size:.85rem;color:var(--muted)}
+.sample-note{margin-top:18px;font-size:.88rem;color:var(--muted)}
+.sample-note strong{color:var(--primary-700)}
+
+/* How it works — 3 steps (Funnel pattern) */
+.steps{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:22px;position:relative}
+.step .num{font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--primary-300);line-height:1}
+.step h3{margin:10px 0 4px}
+.step p{font-size:.93rem;color:var(--muted)}
+
+/* Order form */
+.order-box{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);padding:26px;max-width:760px;margin:0 auto}
+@media(min-width:768px){.order-box{padding:36px}}
+.progress{display:flex;gap:8px;margin-bottom:24px;list-style:none}
+.progress li{flex:1;height:6px;border-radius:99px;background:var(--primary-200)}
+.progress li.on{background:var(--primary-600)}
+.form-step{display:none}
+.form-step.active{display:block}
+.form-step h3{margin-bottom:14px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.field .hint{font-weight:400;font-size:.85rem;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;font-family:var(--font-body);font-size:1rem;color:var(--text-strong);padding:12px 14px;border:2px solid var(--neutral-300);border-radius:10px;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-600);outline:3px solid var(--primary-200)}
+.field input[aria-invalid="true"]{border-color:var(--error-500)}
+.field .err{display:none;color:var(--error-700);font-size:.85rem;font-weight:700;margin-top:4px}
+.field.invalid .err{display:block}
+.radio-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:560px){.radio-grid{grid-template-columns:repeat(3,1fr)}}
+.radio-card{border:2px solid var(--neutral-300);border-radius:12px;padding:14px;cursor:pointer;display:block}
+.radio-card:hover{border-color:var(--primary-400)}
+.radio-card input{accent-color:var(--primary-700);margin-right:6px}
+.radio-card:has(input:checked){border-color:var(--primary-700);background:var(--primary-50)}
+.radio-card b{display:block}
+.radio-card span{font-size:.85rem;color:var(--muted)}
+.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.summary{background:var(--primary-50);border:2px dashed var(--primary-300);border-radius:12px;padding:16px;margin-bottom:16px;font-size:.95rem}
+.summary dt{font-weight:700;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.summary dd{margin-bottom:8px}
+.form-success{display:none;text-align:center;padding:20px 0}
+.form-success .tick{width:64px;height:64px;border-radius:50%;background:var(--success-100);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.form-success .tick svg{width:34px;height:34px;stroke:var(--success-700)}
+.form-success h3{margin-bottom:6px}
+
+/* Visit / contact */
+.visit-grid{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:820px){.visit-grid{grid-template-columns:1.1fr .9fr}}
+.hours{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.hours th,.hours td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--primary-200);font-size:.95rem}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:none}
+.hours th{font-weight:700}
+.hours td{color:var(--muted)}
+.contact-card{background:var(--primary-700);color:#fff;border-radius:var(--radius-lg);padding:26px}
+.contact-card h3{color:#fff;margin-bottom:10px}
+.contact-card p{color:var(--primary-100)}
+.contact-card a{color:#fff;font-weight:800}
+.contact-list{list-style:none;margin-top:14px}
+.contact-list li{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.contact-list svg{flex:none;width:20px;height:20px;stroke:#fff;margin-top:3px}
+.contact-list .lbl{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-200)}
+
+/* Footer */
+footer.site{background:var(--primary-900);color:var(--primary-100);padding:40px 0 28px}
+footer.site .foot-grid{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:768px){footer.site .foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:10px}
+footer.site a{color:var(--primary-200);text-decoration:none}
+footer.site a:hover{color:#fff}
+footer.site ul{list-style:none}
+footer.site li{margin-bottom:6px}
+footer.site .demo-note{margin-top:28px;padding-top:18px;border-top:1px solid var(--primary-800);font-size:.85rem;color:var(--primary-200)}
+footer.site .demo-note strong{color:#fff}
+
+/* Mobile action bar */
+.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--primary-50);border-top:2px solid var(--primary-200)}
+.action-bar .btn{flex:1;justify-content:center;padding:12px 10px;font-size:.95rem}
+@media(min-width:820px){.action-bar{display:none}}
+body{padding-bottom:66px}
+@media(min-width:820px){body{padding-bottom:0}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="header-in">
+    <a class="wordmark" href="#top" aria-label="Golden Crust Bakery — home">G<span class="o-cake">O</span>LDEN CRUST<small>BAKERY &middot; JANAKPUR</small></a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="#daily">Today&rsquo;s Fresh</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Custom Cake</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <a class="btn header-cta" href="#order">Order a Cake</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Baked at dawn &middot; Janakpur</p>
+        <h1 id="hero-title">Fresh cakes, breads &amp; pastries — <em>baked this morning.</em></h1>
+        <p class="lede">Golden Crust Bakery bakes small batches every morning, so what you buy today was in the oven a few hours ago — never yesterday&rsquo;s shelf.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#order">Order a custom cake
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost" href="#menu">See today&rsquo;s menu</a>
+        </div>
+        <p class="hero-note">Custom cakes need <strong>48 hours&rsquo; notice</strong>. Walk-ins welcome for everything else.</p>
+      </div>
+      <figure class="hero-art" aria-label="Illustration of a layered celebration cake with candles">
+        <div class="tape" aria-hidden="true">Fresh from the oven &middot; Fresh from the oven &middot; Fresh</div>
+        <svg viewBox="0 0 400 320" role="img" aria-label="Layered celebration cake with three candles">
+          <rect x="0" y="0" width="400" height="320" fill="#FDE68A" rx="18"/>
+          <ellipse cx="200" cy="272" rx="150" ry="18" fill="#FCD34D"/>
+          <g>
+            <rect x="95" y="215" width="210" height="55" rx="8" fill="#92400E"/>
+            <rect x="95" y="215" width="210" height="14" rx="7" fill="#B45309"/>
+            <rect x="112" y="168" width="176" height="48" rx="8" fill="#FEF3C7"/>
+            <rect x="112" y="168" width="176" height="12" rx="6" fill="#FDE68A"/>
+            <rect x="130" y="124" width="140" height="44" rx="8" fill="#D97706"/>
+            <rect x="130" y="124" width="140" height="11" rx="5" fill="#F59E0B"/>
+            <g fill="#DC2626"><circle cx="140" cy="140" r="5"/><circle cx="200" cy="138" r="5"/><circle cx="260" cy="140" r="5"/></g>
+            <g fill="#16A34A"><circle cx="170" cy="146" r="4"/><circle cx="230" cy="146" r="4"/></g>
+            <g stroke="#78350F" stroke-width="3" stroke-linecap="round">
+              <line x1="160" y1="124" x2="160" y2="98"/><line x1="200" y1="124" x2="200" y2="92"/><line x1="240" y1="124" x2="240" y2="98"/>
+            </g>
+            <g fill="#F59E0B"><ellipse cx="160" cy="90" rx="6" ry="10"/><ellipse cx="200" cy="84" rx="6" ry="10"/><ellipse cx="240" cy="90" rx="6" ry="10"/></g>
+            <path d="M95 236 q15 10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#FEF3C7" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g fill="#92400E" opacity=".9"><circle cx="52" cy="60" r="4"/><circle cx="348" cy="52" r="4"/><circle cx="330" cy="96" r="3"/><circle cx="66" cy="110" r="3"/></g>
+        </svg>
+        <figcaption>Today&rsquo;s celebration cake — baked to order</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <div class="proof" aria-label="Bakery at a glance">
+    <div class="wrap proof-grid">
+      <div><b>40+</b><span>bakes out of the oven every morning</span></div>
+      <div><b>5:00 AM</b><span>first batch, seven days a week</span></div>
+      <div><b>200+</b><span>custom cakes delivered for Janakpur events</span></div>
+    </div>
+  </div>
+
+  <!-- DAILY FRESH -->
+  <section id="daily" aria-labelledby="daily-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Daily fresh</p>
+        <h2 id="daily-title">Out of the oven today</h2>
+        <p>Small batches, baked at dawn. When a tray sells out, it sells out — we bake fresh again tomorrow.</p>
+      </div>
+      <div class="fresh-grid">
+        <article class="fresh-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21v-8a6 6 0 0 1 12 0v8M12 7V4M9 4h6"/></svg></div>
+          <h3>Butter Croissant</h3><p>Flaky, golden, still warm from the 6 AM batch.</p><span class="tag hot">Selling fast</span>
+        </article>
+        <article class="fresh-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v9h14v-9M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Milk Bread Loaf</h3><p>Soft, lightly sweet — the everyday loaf for Janakpur homes.</p><span class="tag">Fresh daily</span>
+        </article>
+        <article class="fresh-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+          <h3>Cinnamon Roll</h3><p>Swirled with cinnamon sugar, glazed while warm.</p><span class="tag">Fresh daily</span>
+        </article>
+        <article class="fresh-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2 3-5 4.5-5 8a5 5 0 0 0 10 0c0-3.5-3-5-5-8z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></div>
+          <h3>Egg Tart</h3><p>Crisp shell, silky custard centre. A morning favourite.</p><span class="tag hot">Selling fast</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="alt" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Menu</p>
+        <h2 id="menu-title">Cakes, breads &amp; pastries</h2>
+        <p>Everyday favourites with sample prices. Custom sizes and flavours are made to order below.</p>
+      </div>
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+        <button role="tab" aria-selected="true" data-cat="cakes" id="tab-cakes">Cakes</button>
+        <button role="tab" aria-selected="false" data-cat="breads" id="tab-breads">Breads</button>
+        <button role="tab" aria-selected="false" data-cat="pastries" id="tab-pastries">Pastries</button>
+      </div>
+      <div class="menu-grid" id="menu-grid" role="tabpanel" aria-labelledby="tab-cakes"></div>
+      <p class="sample-note"><strong>All prices on this page are SAMPLE prices</strong> for this demo website — they are not the bakery&rsquo;s real prices. Final price is confirmed when you order.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How ordering works</p>
+        <h2 id="how-title">Three steps to your cake</h2>
+      </div>
+      <div class="steps">
+        <article class="step"><p class="num">01</p><h3>Pick your cake</h3><p>Choose a flavour and size — chocolate, vanilla, red velvet, fruit or black forest, from 1 lb up.</p></article>
+        <article class="step"><p class="num">02</p><h3>Tell us the details</h3><p>Date, message on the cake, and any flavour or allergy notes. We confirm by phone within a few hours.</p></article>
+        <article class="step"><p class="num">03</p><h3>Pick up or delivery</h3><p>Collect at the shop or get it delivered in Janakpur. Pay on pickup or delivery.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM CAKE ORDER -->
+  <section id="order" class="alt" aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <p class="eyebrow">Custom cake order</p>
+        <h2 id="order-title">Order a cake made for your day</h2>
+        <p>Birthdays, weddings, anniversaries, pasni — tell us what you need and we&rsquo;ll bake it. Please order at least 48 hours ahead.</p>
+      </div>
+      <div class="order-box">
+        <ol class="progress" aria-label="Order progress">
+          <li class="on" id="bar-1"></li><li id="bar-2"></li><li id="bar-3"></li>
+        </ol>
+        <form id="cake-form" novalidate>
+          <!-- Step 1 -->
+          <div class="form-step active" data-step="1">
+            <h3>Step 1 — Pick your cake</h3>
+            <fieldset class="field" style="border:0">
+              <legend style="font-weight:700;margin-bottom:8px">Flavour</legend>
+              <div class="radio-grid" id="flavour-grid">
+                <label class="radio-card"><input type="radio" name="flavour" value="Chocolate Truffle" checked><b>Chocolate Truffle</b><span>Rich &amp; classic</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Vanilla Buttercream"><b>Vanilla Buttercream</b><span>Light &amp; sweet</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Black Forest"><b>Black Forest</b><span>Cherry &amp; cream</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Red Velvet"><b>Red Velvet</b><span>Cream-cheese frost</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Fresh Fruit"><b>Fresh Fruit</b><span>Seasonal fruit</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Butterscotch"><b>Butterscotch</b><span>Caramel crunch</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="size">Size</label>
+              <select id="size" name="size">
+                <option value="1 lb — serves 6–8">1 lb — serves 6–8</option>
+                <option value="2 lb — serves 12–16" selected>2 lb — serves 12–16</option>
+                <option value="3 lb — serves 18–24">3 lb — serves 18–24</option>
+                <option value="5 lb — serves 30+">5 lb — serves 30+</option>
+              </select>
+            </div>
+            <div class="form-nav"><span></span><button type="button" class="btn" data-next="2">Continue
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </div>
+          <!-- Step 2 -->
+          <div class="form-step" data-step="2">
+            <h3>Step 2 — Date &amp; details</h3>
+            <div class="field" id="f-date">
+              <label for="date">Needed on <span class="hint">(at least 2 days from today)</span></label>
+              <input type="date" id="date" name="date" required>
+              <p class="err">Please pick a date at least 2 days from today.</p>
+            </div>
+            <div class="field">
+              <label for="message">Message on the cake <span class="hint">(optional)</span></label>
+              <input type="text" id="message" name="message" maxlength="40" placeholder="e.g. Happy Birthday Aasha!">
+            </div>
+            <div class="field">
+              <label for="notes">Flavour or allergy notes <span class="hint">(optional)</span></label>
+              <textarea id="notes" name="notes" rows="3" placeholder="e.g. eggless, no nuts, less sweet"></textarea>
+            </div>
+            <div class="form-nav"><button type="button" class="btn ghost" data-prev="1">Back</button><button type="button" class="btn" data-next="3">Continue
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </div>
+          <!-- Step 3 -->
+          <div class="form-step" data-step="3">
+            <h3>Step 3 — Your details</h3>
+            <div class="summary" id="order-summary" aria-label="Order summary"></div>
+            <div class="field" id="f-name">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <p class="err">Please enter your name.</p>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="98XXXXXXXX" required>
+              <p class="err">Please enter a valid Nepali mobile number (starts with 97 or 98, 10 digits).</p>
+            </div>
+            <div class="field">
+              <label for="fulfil">Pickup or delivery</label>
+              <select id="fulfil" name="fulfil">
+                <option value="Pickup at the shop">Pickup at the shop</option>
+                <option value="Delivery in Janakpur">Delivery in Janakpur</option>
+              </select>
+            </div>
+            <div class="form-nav"><button type="button" class="btn ghost" data-prev="2">Back</button><button type="submit" class="btn">Place my order</button></div>
+            <p class="sample-note" style="margin-top:16px">This is a demo form — your order is not sent anywhere. The bakery will confirm price and availability by phone.</p>
+          </div>
+        </form>
+        <div class="form-success" id="form-success" role="status">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Thank you — your cake request is noted!</h3>
+          <p id="success-text">We&rsquo;ll call you shortly to confirm the price and details.</p>
+          <button type="button" class="btn ghost" id="reset-form" style="margin-top:14px">Make another order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Visit us</p>
+        <h2 id="visit-title">Find us in Janakpur</h2>
+        <p>Drop by for warm bread in the morning or a slice of cake in the afternoon.</p>
+      </div>
+      <div class="visit-grid">
+        <div>
+          <table class="hours">
+            <caption style="text-align:left;font-weight:800;padding-bottom:8px">Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Sunday – Friday</th><td>7:00 AM – 8:00 PM</td></tr>
+              <tr><th scope="row">Saturday</th><td>7:00 AM – 9:00 PM</td></tr>
+              <tr><th scope="row">Fresh bread out</th><td>7:00 AM &amp; 4:00 PM daily</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="contact-card">
+          <h3>Contact</h3>
+          <p>Call or message us to order, or just ask what&rsquo;s fresh today.</p>
+          <ul class="contact-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+              <div><div class="lbl">Phone (sample)</div><a href="tel:+97798XXXXXXXX">+977 98XXXXXXXX</a></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><div class="lbl">Address</div><span>Main Road, Janakpur, Madhesh Province, Nepal</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><div class="lbl">Best time to visit</div><span>7–10 AM for warm bread &amp; pastries</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="#top" style="color:#fff">G<span class="o-cake" style="color:var(--primary-300)">O</span>LDEN CRUST<small style="color:var(--primary-300)">BAKERY &middot; JANAKPUR</small></a>
+        <p style="margin-top:12px;max-width:32rem">Fresh cakes, breads and pastries baked every morning in Janakpur — plus custom cakes for your special days.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul><li><a href="#daily">Today&rsquo;s Fresh</a></li><li><a href="#menu">Menu</a></li><li><a href="#order">Custom Cake</a></li><li><a href="#visit">Visit Us</a></li></ul>
+      </div>
+      <div>
+        <h3>Good to know</h3>
+        <ul><li>Custom cakes: 48 hrs&rsquo; notice</li><li>Delivery within Janakpur</li><li>Pay on pickup or delivery</li></ul>
+      </div>
+    </div>
+    <p class="demo-note"><strong>Demo website.</strong> Golden Crust Bakery is a fictional business created for demonstration. All prices are <strong>sample prices</strong>, the phone number is a sample, and the order form does not send data anywhere. Built by <strong>Taigra Nexus Labs</strong>.</p>
+  </div>
+</footer>
+
+<div class="action-bar" role="navigation" aria-label="Quick actions">
+  <a class="btn ghost" href="tel:+97798XXXXXXXX">Call</a>
+  <a class="btn" href="#order">Order a Cake</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- Menu data (SAMPLE prices, NPR) ---- */
+  var MENU = {
+    cakes: [
+      {name:"Chocolate Truffle Cake", desc:"Dark chocolate sponge, ganache layers, cocoa dust.", price:"NPR 1,200", serve:"1 lb"},
+      {name:"Vanilla Buttercream Cake", desc:"Classic vanilla sponge with silky buttercream.", price:"NPR 950", serve:"1 lb"},
+      {name:"Black Forest Cake", desc:"Chocolate, cherry and fresh cream — the party favourite.", price:"NPR 1,100", serve:"1 lb"},
+      {name:"Red Velvet Cake", desc:"Cocoa-red sponge with cream-cheese frosting.", price:"NPR 1,350", serve:"1 lb"},
+      {name:"Fresh Fruit Cake", desc:"Vanilla sponge layered with seasonal fruit and cream.", price:"NPR 1,250", serve:"1 lb"},
+      {name:"Butterscotch Cake", desc:"Caramel sponge with butterscotch crunch and cream.", price:"NPR 1,150", serve:"1 lb"}
+    ],
+    breads: [
+      {name:"Milk Bread Loaf", desc:"Soft, lightly sweet everyday loaf.", price:"NPR 120", serve:"450 g"},
+      {name:"Whole Wheat Loaf", desc:"Hearty whole wheat, baked with jaggery.", price:"NPR 150", serve:"450 g"},
+      {name:"Garlic Bread Stick", desc:"Crusty stick brushed with garlic butter.", price:"NPR 180", serve:"2 pcs"},
+      {name:"Burger Bun", desc:"Soft sesame-topped buns, baked in small batches.", price:"NPR 60", serve:"per pc"},
+      {name:"Fruit Bun", desc:"Sweet bun studded with dried fruit.", price:"NPR 70", serve:"per pc"},
+      {name:"Multigrain Loaf", desc:"Oats, seeds and whole grains — dense and filling.", price:"NPR 200", serve:"450 g"}
+    ],
+    pastries: [
+      {name:"Butter Croissant", desc:"Flaky layers, baked golden at 6 AM.", price:"NPR 140", serve:"per pc"},
+      {name:"Cinnamon Roll", desc:"Cinnamon-sugar swirl with warm glaze.", price:"NPR 160", serve:"per pc"},
+      {name:"Egg Tart", desc:"Crisp shell, silky baked custard.", price:"NPR 110", serve:"per pc"},
+      {name:"Chocolate Éclair", desc:"Choux pastry filled with chocolate cream.", price:"NPR 150", serve:"per pc"},
+      {name:"Cheese Danish", desc:"Buttery pastry with a soft cheese centre.", price:"NPR 170", serve:"per pc"},
+      {name:"Muffin — Blueberry", desc:"Soft muffin bursting with blueberries.", price:"NPR 130", serve:"per pc"}
+    ]
+  };
+
+  /* ---- Menu tabs ---- */
+  var grid = document.getElementById("menu-grid");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".menu-tabs button"));
+  function render(cat){
+    var items = MENU[cat] || [];
+    grid.innerHTML = items.map(function(it){
+      return '<article class="menu-card"><div class="swatch" aria-hidden="true"></div><h3>' + it.name + '</h3><p>' + it.desc + '</p><div class="row"><span class="price">' + it.price + '<small>SAMPLE PRICE</small></span><span class="serve">' + it.serve + '</span></div></article>';
+    }).join("");
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-cat") === cat;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      if(on) grid.setAttribute("aria-labelledby", t.id);
+    });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ render(t.getAttribute("data-cat")); }); });
+  render("cakes");
+
+  /* ---- Order form: 3-step funnel ---- */
+  var form = document.getElementById("cake-form");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".form-step"));
+  var bars = [document.getElementById("bar-1"), document.getElementById("bar-2"), document.getElementById("bar-3")];
+  var current = 1;
+  function showStep(n){
+    current = n;
+    steps.forEach(function(s){ s.classList.toggle("active", +s.getAttribute("data-step") === n); });
+    bars.forEach(function(b, i){ b.classList.toggle("on", i < n); });
+    var active = document.querySelector('.form-step[data-step="' + n + '"] h3');
+    if(active) active.focus && active.setAttribute("tabindex","-1"), active.focus();
+    if(n === 3) buildSummary();
+  }
+  function validDate(v){
+    if(!v) return false;
+    var d = new Date(v + "T00:00:00"), now = new Date(); now.setHours(0,0,0,0);
+    var min = new Date(now); min.setDate(min.getDate() + 2);
+    return d >= min;
+  }
+  function validPhone(v){ return /^(97|98)\d{8}$/.test(v.replace(/[\s-]/g, "")); }
+  function setInvalid(id, bad){ var f = document.getElementById(id); if(f) f.classList.toggle("invalid", bad); return !bad; }
+  function buildSummary(){
+    var flavour = (form.querySelector('input[name="flavour"]:checked') || {}).value || "—";
+    var size = document.getElementById("size").value;
+    var date = document.getElementById("date").value || "—";
+    var msg = document.getElementById("message").value || "—";
+    var fulfil = document.getElementById("fulfil").value;
+    document.getElementById("order-summary").innerHTML =
+      "<dl><dt>Cake</dt><dd>" + flavour + " — " + size + "</dd>" +
+      "<dt>Needed on</dt><dd>" + date + "</dd>" +
+      "<dt>Message</dt><dd>" + msg + "</dd>" +
+      "<dt>Fulfilment</dt><dd>" + fulfil + "</dd></dl>" +
+      "<p style='margin:0;font-size:.85rem;color:var(--muted)'>Price confirmed by phone — sample menu prices are shown on the menu above.</p>";
+  }
+  document.querySelectorAll("[data-next]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = +b.getAttribute("data-next");
+      if(current === 2){
+        var ok = setInvalid("f-date", !validDate(document.getElementById("date").value));
+        if(!ok) { document.getElementById("date").focus(); return; }
+      }
+      showStep(next);
+    });
+  });
+  document.querySelectorAll("[data-prev]").forEach(function(b){
+    b.addEventListener("click", function(){ showStep(+b.getAttribute("data-prev")); });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var okName = setInvalid("f-name", !document.getElementById("name").value.trim());
+    var okPhone = setInvalid("f-phone", !validPhone(document.getElementById("phone").value));
+    if(!okName){ document.getElementById("name").focus(); return; }
+    if(!okPhone){ document.getElementById("phone").focus(); return; }
+    var name = document.getElementById("name").value.trim();
+    document.getElementById("success-text").textContent =
+      "Thanks " + name + "! This is a demo — no order was sent. In the real bakery, we would call you shortly to confirm price and details.";
+    form.style.display = "none";
+    document.getElementById("form-success").style.display = "block";
+    document.querySelector(".progress").style.display = "none";
+  });
+  document.getElementById("reset-form").addEventListener("click", function(){
+    form.reset();
+    form.style.display = "";
+    document.getElementById("form-success").style.display = "none";
+    document.querySelector(".progress").style.display = "";
+    showStep(1);
+  });
+  /* Date picker minimum: 2 days ahead */
+  var dateInput = document.getElementById("date");
+  var min = new Date(); min.setDate(min.getDate() + 2);
+  dateInput.min = min.toISOString().split("T")[0];
+})();
+</script>
+</body>
+</html>
