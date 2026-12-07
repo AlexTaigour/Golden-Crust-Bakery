@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Golden Crust Bakery — Cakes, Breads &amp; Pastries in Janakpur</title>
 <meta name="description" content="Golden Crust Bakery, Janakpur — fresh-baked cakes, breads and pastries every morning, plus custom cakes made to order. Demo website: all prices are samples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&family=Playfair+Display+SC:wght@700;900&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&family=Playfair+Display+SC:wght@700;900&display=swap');
-
-/* ---- Design tokens: one primary (amber/brown) in 10 shades, one neutral scale ---- */
+/* ============ TOKENS — one primary (amber/brown) in 10 shades, one neutral, semantic ============ */
 :root{
   --primary-50:#FFFBEB; --primary-100:#FEF3C7; --primary-200:#FDE68A; --primary-300:#FCD34D;
   --primary-400:#F59E0B; --primary-500:#D97706; --primary-600:#B45309; --primary-700:#92400E;
@@ -24,352 +26,525 @@
   --radius:14px; --radius-lg:22px;
   --font-display:'Playfair Display SC', Georgia, 'Times New Roman', serif;
   --font-body:'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --max:1120px; --hdr:64px;
+  --shadow-sm:0 2px 10px rgba(69,26,3,.08);
+  --shadow-md:0 10px 30px rgba(69,26,3,.14);
+  --shadow-lg:0 24px 60px rgba(69,26,3,.22);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem}
-img,svg{display:block;max-width:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+img{height:auto}
 a{color:var(--primary-700)}
 h1,h2,h3{font-family:var(--font-display);color:var(--text-strong);line-height:1.15}
-h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}
-h3{font-size:1.15rem}
+h2{font-size:clamp(1.625rem,4.5vw,2.625rem)}
+h3{font-size:1.625rem}
 p{margin-bottom:.6rem}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-600)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 21px}
+.eyebrow{font-size:.8125rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-600)}
 :focus-visible{outline:3px solid var(--primary-500);outline-offset:3px;border-radius:4px}
-.skip-link{position:absolute;left:-999px;top:0;background:var(--primary-700);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 8px 0}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--primary-700);color:#fff;padding:8px 13px;z-index:200;border-radius:0 0 8px 0}
 .skip-link:focus{left:0}
+section{padding:55px 0}
+section.alt{background:var(--surface)}
+.sec-head{max-width:692px;margin-bottom:34px}
+.sec-head h2{margin:8px 0 13px}
+.sec-head p{color:var(--muted)}
+.center{text-align:center;margin-left:auto;margin-right:auto}
 
-/* ---- Header / wordmark (Lesson 7: the word IS the logo) ---- */
-header.site{position:sticky;top:0;z-index:50;background:var(--primary-50);border-bottom:2px solid var(--primary-200)}
-.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto}
-.wordmark{font-family:var(--font-display);font-weight:900;font-size:clamp(1.15rem,4vw,1.6rem);letter-spacing:.02em;color:var(--primary-900);text-decoration:none;line-height:1;white-space:nowrap}
+/* ============ Demo bar ============ */
+.demo-bar{background:var(--primary-900);color:var(--primary-200);font-size:.8125rem;text-align:center;padding:8px 13px;letter-spacing:.02em}
+.demo-bar b{color:var(--primary-300)}
+
+/* ============ Header / wordmark (Lesson 7: the word IS the logo) ============ */
+header.site{position:sticky;top:0;z-index:100;background:var(--primary-50);border-bottom:2px solid var(--primary-200)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:21px;padding:13px 21px;max-width:var(--max);margin:0 auto}
+.wordmark{font-family:var(--font-display);font-weight:900;font-size:clamp(1.25rem,4vw,1.625rem);letter-spacing:.02em;color:var(--primary-900);text-decoration:none;line-height:1;white-space:nowrap}
 .wordmark .o-cake{color:var(--primary-600)}
-.wordmark small{display:block;font-family:var(--font-body);font-size:.62rem;font-weight:800;letter-spacing:.32em;color:var(--primary-600);margin-top:3px}
+.wordmark small{display:block;font-family:var(--font-body);font-size:.8125rem;font-weight:800;letter-spacing:.32em;color:var(--primary-600);margin-top:8px}
 nav.main{display:flex;gap:4px;flex-wrap:wrap}
-nav.main a{font-weight:700;font-size:.92rem;color:var(--primary-800);text-decoration:none;padding:8px 10px;border-radius:8px}
+nav.main a{font-weight:700;font-size:1rem;color:var(--primary-800);text-decoration:none;padding:8px 13px;border-radius:8px}
 nav.main a:hover{background:var(--primary-200)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary-700);color:#fff;font-weight:800;font-size:1rem;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid var(--primary-700);cursor:pointer;transition:background .2s ease,transform .2s ease}
-.btn:hover{background:var(--primary-600);border-color:var(--primary-600)}
+header.site .header-cta{display:none}
+@media(min-width:900px){header.site .header-cta{display:inline-flex}}
+/* Small screens: nav stays one compact, horizontally scrollable row (never a tall stack). */
+@media(max-width:819px){
+  .header-in{gap:13px;padding:8px 13px}
+  nav.main{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{padding:8px 13px;white-space:nowrap}
+}
+
+/* ============ Buttons — plain solid colour ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary-700);color:#fff;font-weight:800;font-size:1rem;text-decoration:none;padding:13px 21px;border-radius:999px;border:2px solid var(--primary-700);cursor:pointer;transition:background .2s ease;white-space:nowrap;text-align:center}
+.btn:hover{background:var(--primary-600)}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--primary-700)}
 .btn.ghost:hover{background:var(--primary-200)}
-.btn svg{flex:none}
-.header-cta{display:none}
-@media(min-width:900px){.header-cta{display:inline-flex}}
+.btn.ghost-on-photo{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.6)}
+.btn.ghost-on-photo:hover{background:rgba(255,255,255,.22)}
+.btn-sm{padding:8px 13px;font-size:1rem}
 
-/* ---- Hero: one focal point (Lesson 6) ---- */
-.hero{padding:56px 0 48px;background:linear-gradient(180deg,var(--primary-50) 0%,var(--primary-100) 100%)}
-.hero-grid{display:grid;gap:36px;align-items:center}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}}
-.hero h1{font-size:clamp(2.1rem,7vw,3.4rem);margin:12px 0 14px}
-.hero h1 em{font-style:italic;color:var(--primary-600)}
-.hero p.lede{font-size:1.12rem;color:var(--text);max-width:34rem}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.hero-note{margin-top:16px;font-size:.9rem;color:var(--muted)}
-.hero-note strong{color:var(--primary-700)}
-.hero-art{background:var(--primary-200);border-radius:var(--radius-lg);padding:28px 20px 8px;position:relative;overflow:hidden}
-.hero-art .tape{position:absolute;top:14px;left:-40px;right:-40px;transform:rotate(-3deg);background:var(--primary-700);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.22em;text-align:center;padding:6px 0;text-transform:uppercase}
-.hero-art svg{width:100%;height:auto;margin:0 auto}
-.hero-art figcaption{text-align:center;font-size:.85rem;font-weight:700;color:var(--primary-700);padding:10px 0 14px}
+/* ============ Scroll hero (YRT style) — one strong real photo, scroll-following motion ============ */
+/* Default (no JS / reduced motion): a normal full-viewport hero, photo behind the copy. */
+.hero-scroll{position:relative;overflow:hidden;background:var(--primary-900);padding:0}
+.hero-sticky{position:relative;min-height:calc(100svh - var(--hdr));display:flex;align-items:flex-end}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(69,26,3,.22) 0%,rgba(69,26,3,.10) 45%,rgba(69,26,3,.82) 100%)}
+.hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:55px 21px 11vh;will-change:transform,opacity}
+.hero-copy .eyebrow{color:var(--primary-200)}
+.hero-copy h1{font-size:clamp(2.625rem,8vw,4.25rem);color:#fff;margin:13px 0 21px;text-shadow:0 2px 18px rgba(69,26,3,.55);max-width:20ch}
+.hero-copy h1 em{font-style:italic;color:var(--primary-200)}
+.hero-copy p.lede{font-size:clamp(1.25rem,2.6vw,1.625rem);color:#FFF7E6;max-width:43rem;text-shadow:0 1px 10px rgba(69,26,3,.5)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:21px}
+.hero-ctas .btn.ghost{background:rgba(255,251,235,.94);border-color:transparent}
+.hero-note{margin-top:21px;font-size:.8125rem;color:#FDE68A}
+.hero-note strong{color:#fff}
+.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;color:#FFF7E6;font-size:.8125rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-align:center;animation:bob 2.2s ease-in-out infinite}
+.scroll-cue span{display:block;font-size:1rem;line-height:1;margin-top:2px}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+/* JS + motion allowed: scroll-driven hero (170svh, sticky frame, photo zooms + copy lifts away). */
+.hero-scroll.is-scroll{height:170svh;padding:0}
+.hero-scroll.is-scroll .hero-sticky{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
 
-/* ---- Proof strip: credible numbers, once only ---- */
-.proof{background:var(--primary-700);color:#fff}
-.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:26px 20px;text-align:center}
-.proof b{display:block;font-family:var(--font-display);font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.1}
-.proof span{font-size:.85rem;opacity:.92}
-@media(max-width:560px){.proof-grid{grid-template-columns:1fr;gap:18px}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ---- Sections ---- */
-section{padding:56px 0}
-section.alt{background:var(--surface)}
-.sec-head{max-width:640px;margin-bottom:28px}
-.sec-head h2{margin:8px 0 8px}
-.sec-head p{color:var(--muted)}
+/* ============ Proof stats — number tickers ============ */
+.proof{background:var(--primary-800);color:#fff;padding:0}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:21px 13px;padding:34px 21px;text-align:center;max-width:var(--max);margin:0 auto}
+@media(min-width:768px){.proof-grid{grid-template-columns:repeat(4,1fr)}}
+.proof b{display:block;font-family:var(--font-display);font-size:clamp(1.625rem,5vw,2.625rem);line-height:1.1;color:var(--primary-200)}
+.proof span{font-size:.8125rem;opacity:.94}
 
-/* Daily fresh */
-.fresh-grid{display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:640px){.fresh-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.fresh-grid{grid-template-columns:repeat(4,1fr)}}
-.fresh-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:20px}
-.fresh-card .icon{width:52px;height:52px;border-radius:50%;background:var(--primary-100);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.fresh-card .icon svg{width:28px;height:28px;stroke:var(--primary-700)}
-.fresh-card h3{margin-bottom:4px}
-.fresh-card p{font-size:.93rem;color:var(--muted);margin-bottom:10px}
-.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--primary-100);color:var(--primary-700);border-radius:999px;padding:4px 10px}
-.tag.hot{background:var(--error-100);color:var(--error-700)}
+/* ============ Reveal on scroll (gentle fade + small rise, no blur) ============ */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
 
-/* Menu */
-.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.menu-tabs button{font-family:var(--font-body);font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:999px;border:2px solid var(--primary-300);background:var(--surface);color:var(--primary-800);cursor:pointer;transition:background .2s ease}
+/* ============ Daily fresh — one photo, plain words ============ */
+.fresh-grid{display:grid;gap:34px;grid-template-columns:1fr;align-items:center}
+@media(min-width:820px){.fresh-grid{grid-template-columns:1.618fr 1fr;gap:55px}}
+.fresh-photo{overflow:hidden;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.fresh-photo img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
+
+.fresh-copy h2{margin:13px 0 21px}
+.fresh-copy p{color:var(--muted)}
+.fresh-list{list-style:none;margin:21px 0 34px;display:grid;gap:13px}
+.fresh-list li{position:relative;padding-left:30px}
+.fresh-list li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--primary-500);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.fresh-list b{color:var(--text-strong)}
+
+/* ============ Bakes — simple warm photo grid (replaces the Arc Gallery) ============ */
+.bakes-grid{display:grid;gap:21px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){.bakes-grid{grid-template-columns:repeat(4,1fr)}}
+.bakes-grid figure{background:var(--surface);border:1px solid var(--neutral-200);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.bakes-grid img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
+.bakes-grid figcaption{padding:13px 21px;font-weight:800;color:var(--primary-800);font-size:1rem}
+.bakes-grid figcaption span{display:block;font-weight:600;color:var(--muted);font-size:.8125rem;margin-top:2px}
+
+/* ============ Fan Deck menu (21st.dev id 43807, vanilla recreation) ============ */
+/* A hand of cards: tidy pile at rest, fans into an arc on hover/focus/tap; pick a card to bring it forward. */
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.menu-tabs button{font-family:var(--font-body);font-weight:800;font-size:1rem;padding:8px 21px;border-radius:999px;border:2px solid var(--primary-300);background:var(--surface);color:var(--primary-800);cursor:pointer;transition:background .2s ease}
 .menu-tabs button:hover{background:var(--primary-100)}
 .menu-tabs button[aria-selected="true"]{background:var(--primary-700);border-color:var(--primary-700);color:#fff}
-.menu-grid{display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
-.menu-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
-.menu-card .swatch{height:8px;border-radius:99px;margin-bottom:14px;background:linear-gradient(90deg,var(--primary-300),var(--primary-500),var(--primary-700))}
-.menu-card h3{margin-bottom:4px}
-.menu-card p{font-size:.93rem;color:var(--muted);flex:1}
-.menu-card .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px dashed var(--primary-200)}
-.price{font-weight:800;font-size:1.15rem;color:var(--primary-700)}
-.price small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
-.serve{font-size:.85rem;color:var(--muted)}
-.sample-note{margin-top:18px;font-size:.88rem;color:var(--muted)}
+.fan-hint{text-align:center;font-size:.8125rem;color:var(--muted);margin:8px 0 0}
+.fan-hint b{color:var(--primary-700)}
+.fan-stage{position:relative;height:500px;overflow:hidden;touch-action:pan-y;outline-offset:-3px}
+@media(min-width:768px){.fan-stage{height:520px}}
+.fan-card{position:absolute;left:50%;top:18px;width:252px;max-width:76vw;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 10px 30px rgba(69,26,3,.16);cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease;will-change:transform}
+.fan-card img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
+.fan-card .fan-body{padding:21px}
+.fan-card h3{font-size:1.625rem;margin-bottom:8px}
+.fan-card p{font-size:1rem;color:var(--muted);margin-bottom:13px}
+.fan-card .row{display:flex;justify-content:space-between;align-items:baseline;padding-top:13px;border-top:1px dashed var(--primary-200)}
+.fan-card .pick{margin-top:13px;width:100%}
+.fan-card.active{border-color:var(--primary-500);box-shadow:0 24px 50px rgba(69,26,3,.30)}
+.fan-controls{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:21px;flex-wrap:wrap}
+.fan-btn{width:55px;height:55px;border-radius:50%;border:2px solid var(--primary-300);background:var(--surface);color:var(--primary-700);font-size:1.625rem;font-weight:800;line-height:1;cursor:pointer}
+.fan-btn:hover{background:var(--primary-100)}
+.fan-deal{font-family:var(--font-body);font-weight:800;font-size:1rem;padding:13px 21px;border-radius:999px;border:2px solid var(--primary-700);background:var(--primary-700);color:#fff;cursor:pointer}
+.fan-deal:hover{background:var(--primary-600)}
+.fan-status{text-align:center;font-size:.8125rem;color:var(--muted);margin-top:13px;min-height:1.4em}
+.sample-note{margin-top:21px;font-size:.8125rem;color:var(--muted)}
 .sample-note strong{color:var(--primary-700)}
+.price{font-weight:800;font-size:1.625rem;color:var(--primary-700)}
+.price small{display:block;font-size:.8125rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.serve{font-size:.8125rem;color:var(--muted)}
 
-/* How it works — 3 steps (Funnel pattern) */
-.steps{display:grid;gap:16px;grid-template-columns:1fr}
+/* ============ Featured cake ============ */
+.featured-grid{display:grid;gap:34px;grid-template-columns:1fr;align-items:center}
+@media(min-width:900px){.featured-grid{grid-template-columns:1.618fr 1fr;gap:55px}}
+.featured-photo{overflow:hidden;box-shadow:var(--shadow-lg)}
+.featured-photo img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
+
+.featured-copy h2{margin:13px 0 21px}
+.featured-copy p{color:var(--muted)}
+.featured-list{list-style:none;margin:21px 0 34px;display:grid;gap:13px}
+.featured-list li{position:relative;padding-left:30px}
+.featured-list li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--primary-500);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.featured-list b{color:var(--text-strong)}
+.featured-price{font-size:1.625rem;font-weight:800;color:var(--primary-700);margin-bottom:21px}
+.featured-price small{font-size:.8125rem;color:var(--muted);font-weight:700}
+
+/* ============ How it works — 3 steps ============ */
+.steps{display:grid;gap:21px;grid-template-columns:1fr}
 @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:22px;position:relative}
-.step .num{font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--primary-300);line-height:1}
-.step h3{margin:10px 0 4px}
-.step p{font-size:.93rem;color:var(--muted)}
+.step{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:21px;position:relative}
+.step .num{font-family:var(--font-display);font-size:2.625rem;font-weight:900;color:var(--primary-300);line-height:1}
+.step h3{margin:13px 0 8px}
+.step p{font-size:1rem;color:var(--muted)}
 
-/* Order form */
-.order-box{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);padding:26px;max-width:760px;margin:0 auto}
-@media(min-width:768px){.order-box{padding:36px}}
-.progress{display:flex;gap:8px;margin-bottom:24px;list-style:none}
+/* ============ Testimonials marquee ============ */
+.t-marquee{overflow:hidden;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.t-track{display:flex;gap:18px;width:max-content;animation:marquee 46s linear infinite;padding:4px}
+.t-marquee:hover .t-track{animation-play-state:paused}
+.t-card{width:340px;flex:0 0 auto;background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow-sm)}
+.t-card blockquote{font-family:var(--font-display);font-size:1rem;line-height:1.45;color:var(--primary-900);margin:13px 0 21px}
+.t-card figcaption{font-size:.8125rem;color:var(--muted)}
+.t-card figcaption b{color:var(--primary-900)}
+.stars{color:var(--primary-500);letter-spacing:2px;font-size:1rem}
+
+/* ============ Order form (3-step funnel + live price estimate) ============ */
+.order-box{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);padding:21px;max-width:692px;margin:0 auto;box-shadow:var(--shadow-md)}
+@media(min-width:768px){.order-box{padding:34px}}
+.progress{display:flex;gap:8px;margin-bottom:21px;list-style:none}
 .progress li{flex:1;height:6px;border-radius:99px;background:var(--primary-200)}
 .progress li.on{background:var(--primary-600)}
 .form-step{display:none}
 .form-step.active{display:block}
-.form-step h3{margin-bottom:14px}
-.field{margin-bottom:16px}
-.field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
-.field .hint{font-weight:400;font-size:.85rem;color:var(--muted)}
-.field input,.field select,.field textarea{width:100%;font-family:var(--font-body);font-size:1rem;color:var(--text-strong);padding:12px 14px;border:2px solid var(--neutral-300);border-radius:10px;background:#fff}
+.form-step h3{margin-bottom:21px}
+.field{margin-bottom:21px}
+.field label{display:block;font-weight:700;font-size:1rem;margin-bottom:8px}
+.field .hint{font-weight:400;font-size:.8125rem;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;font-family:var(--font-body);font-size:1rem;color:var(--text-strong);padding:13px;border:2px solid var(--neutral-300);border-radius:10px;background:#fff}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-600);outline:3px solid var(--primary-200)}
 .field input[aria-invalid="true"]{border-color:var(--error-500)}
-.field .err{display:none;color:var(--error-700);font-size:.85rem;font-weight:700;margin-top:4px}
+.field .err{display:none;color:var(--error-700);font-size:.8125rem;font-weight:700;margin-top:8px}
 .field.invalid .err{display:block}
-.radio-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.radio-grid{display:grid;gap:13px;grid-template-columns:1fr 1fr}
 @media(min-width:560px){.radio-grid{grid-template-columns:repeat(3,1fr)}}
-.radio-card{border:2px solid var(--neutral-300);border-radius:12px;padding:14px;cursor:pointer;display:block}
+.radio-card{border:2px solid var(--neutral-300);border-radius:12px;padding:13px;cursor:pointer;display:block}
 .radio-card:hover{border-color:var(--primary-400)}
 .radio-card input{accent-color:var(--primary-700);margin-right:6px}
 .radio-card:has(input:checked){border-color:var(--primary-700);background:var(--primary-50)}
 .radio-card b{display:block}
-.radio-card span{font-size:.85rem;color:var(--muted)}
-.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
-.summary{background:var(--primary-50);border:2px dashed var(--primary-300);border-radius:12px;padding:16px;margin-bottom:16px;font-size:.95rem}
-.summary dt{font-weight:700;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.radio-card span{font-size:.8125rem;color:var(--muted)}
+.radio-card .base-price{display:block;font-size:.8125rem;font-weight:800;color:var(--primary-700);margin-top:8px}
+.extras-grid{display:grid;gap:13px;grid-template-columns:1fr}
+@media(min-width:560px){.extras-grid{grid-template-columns:1fr 1fr}}
+.check-card{border:2px solid var(--neutral-300);border-radius:12px;padding:13px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.check-card:hover{border-color:var(--primary-400)}
+.check-card input{accent-color:var(--primary-700);margin-top:3px}
+.check-card:has(input:checked){border-color:var(--primary-700);background:var(--primary-50)}
+.check-card b{display:block;font-size:.95rem}
+.check-card span{font-size:.8125rem;color:var(--muted)}
+.check-card .x-price{margin-left:auto;font-weight:800;color:var(--primary-700);white-space:nowrap;font-size:1rem}
+.price-box{margin-top:21px;background:var(--primary-50);border:2px dashed var(--primary-300);border-radius:12px;padding:21px}
+.price-box .pb-row{display:flex;justify-content:space-between;gap:13px;font-size:1rem;padding:8px 0}
+.price-box .pb-row span:first-child{color:var(--muted)}
+.price-box .pb-row.total{border-top:1px solid var(--primary-200);margin-top:13px;padding-top:13px;font-size:1.625rem;font-weight:800;color:var(--primary-800)}
+.price-box .pb-row.total span:last-child{color:var(--primary-700)}
+.price-box .pb-note{font-size:.8125rem;color:var(--muted);margin:13px 0 0}
+.form-nav{display:flex;justify-content:space-between;gap:13px;margin-top:21px}
+.summary{background:var(--primary-50);border:2px dashed var(--primary-300);border-radius:12px;padding:21px;margin-bottom:21px;font-size:1rem}
+.summary dt{font-weight:700;color:var(--muted);font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em}
 .summary dd{margin-bottom:8px}
+.summary .sum-total{font-size:1.625rem;font-weight:800;color:var(--primary-700)}
 .form-success{display:none;text-align:center;padding:20px 0}
-.form-success .tick{width:64px;height:64px;border-radius:50%;background:var(--success-100);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.form-success .tick{width:55px;height:55px;border-radius:50%;background:var(--success-100);display:flex;align-items:center;justify-content:center;margin:0 auto 13px}
 .form-success .tick svg{width:34px;height:34px;stroke:var(--success-700)}
-.form-success h3{margin-bottom:6px}
+.form-success h3{margin-bottom:8px}
 
-/* Visit / contact */
-.visit-grid{display:grid;gap:24px;grid-template-columns:1fr}
-@media(min-width:820px){.visit-grid{grid-template-columns:1.1fr .9fr}}
+/* ============ Visit / contact ============ */
+.visit-grid{display:grid;gap:21px;grid-template-columns:1fr}
+@media(min-width:820px){.visit-grid{grid-template-columns:1.618fr 1fr}}
 .hours{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden}
-.hours th,.hours td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--primary-200);font-size:.95rem}
+.hours th,.hours td{padding:13px 21px;text-align:left;border-bottom:1px solid var(--primary-200);font-size:1rem}
 .hours tr:last-child th,.hours tr:last-child td{border-bottom:none}
 .hours th{font-weight:700}
 .hours td{color:var(--muted)}
-.contact-card{background:var(--primary-700);color:#fff;border-radius:var(--radius-lg);padding:26px}
+.contact-card{background:var(--primary-700);color:#fff;border-radius:var(--radius-lg);padding:21px}
 .contact-card h3{color:#fff;margin-bottom:10px}
 .contact-card p{color:var(--primary-100)}
 .contact-card a{color:#fff;font-weight:800}
 .contact-list{list-style:none;margin-top:14px}
-.contact-list li{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
-.contact-list svg{flex:none;width:20px;height:20px;stroke:#fff;margin-top:3px}
-.contact-list .lbl{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-200)}
+.contact-list li{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px}
+.contact-list svg{flex:none;width:21px;height:21px;stroke:#fff;margin-top:3px}
+.contact-list .lbl{font-size:.8125rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-200)}
 
-/* Footer */
-footer.site{background:var(--primary-900);color:var(--primary-100);padding:40px 0 28px}
-footer.site .foot-grid{display:grid;gap:28px;grid-template-columns:1fr}
+/* ============ Final CTA + footer ============ */
+.final-cta{background:linear-gradient(160deg,var(--primary-700),var(--primary-900));padding:89px 0}
+.final-cta h2{color:#fff;font-size:clamp(1.625rem,5vw,2.625rem)}
+.final-cta p{color:var(--primary-100)}
+footer.site{background:var(--primary-900);color:var(--primary-100);padding:34px 0 21px}
+footer.site .foot-grid{display:grid;gap:34px;grid-template-columns:1fr}
 @media(min-width:768px){footer.site .foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
-footer.site h3{color:#fff;font-size:1rem;margin-bottom:10px}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:13px}
 footer.site a{color:var(--primary-200);text-decoration:none}
 footer.site a:hover{color:#fff}
 footer.site ul{list-style:none}
-footer.site li{margin-bottom:6px}
-footer.site .demo-note{margin-top:28px;padding-top:18px;border-top:1px solid var(--primary-800);font-size:.85rem;color:var(--primary-200)}
+footer.site li{margin-bottom:8px}
+footer.site .demo-note{margin-top:34px;padding-top:21px;border-top:1px solid var(--primary-800);font-size:.8125rem;color:var(--primary-200)}
 footer.site .demo-note strong{color:#fff}
 
-/* Mobile action bar */
-.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--primary-50);border-top:2px solid var(--primary-200)}
-.action-bar .btn{flex:1;justify-content:center;padding:12px 10px;font-size:.95rem}
+/* ============ Mobile action bar ============ */
+.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;gap:13px;padding:8px 13px calc(8px + env(safe-area-inset-bottom));background:var(--primary-50);border-top:2px solid var(--primary-200)}
+.action-bar .btn{flex:1;justify-content:center;padding:13px 8px;font-size:1rem}
 @media(min-width:820px){.action-bar{display:none}}
 body{padding-bottom:66px}
 @media(min-width:820px){body{padding-bottom:0}}
+footer.site{padding-bottom:110px}
+@media(min-width:820px){footer.site{padding-bottom:28px}}
 
+@media (max-width:560px){
+  .t-card{width:288px}
+  .hero-ctas .btn{flex:1}
+  .scroll-cue{display:none}
+  .hero-copy{padding-bottom:calc(11vh + 66px)}
+  .fan-stage{height:500px}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none !important;animation:none !important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .t-track{animation:none}
+  /* Fan deck becomes a plain scrollable row — no motion needed */
+  .fan-stage{height:auto;overflow-x:auto;display:flex;gap:14px;padding:6px 4px 18px;scroll-snap-type:x mandatory}
+  .fan-card{position:static;flex:0 0 252px;transform:none!important;box-shadow:var(--shadow-sm)}
+  .fan-controls{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-bar">DEMO WEBSITE — sample design for <b>Golden Crust Bakery, Janakpur</b>. Prices and figures are samples, not the bakery&rsquo;s real prices.</div>
 
-<header class="site">
+<header class="site" id="siteHeader">
   <div class="header-in">
     <a class="wordmark" href="#top" aria-label="Golden Crust Bakery — home">G<span class="o-cake">O</span>LDEN CRUST<small>BAKERY &middot; JANAKPUR</small></a>
     <nav class="main" aria-label="Main navigation">
       <a href="#daily">Today&rsquo;s Fresh</a>
       <a href="#menu">Menu</a>
+      <a href="#bakes">From the Oven</a>
       <a href="#order">Custom Cake</a>
       <a href="#visit">Visit Us</a>
     </nav>
-    <a class="btn header-cta" href="#order">Order a Cake</a>
+    <a class="btn btn-sm header-cta" href="#order">Order a Cake</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- HERO -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
+  <!-- SCROLL HERO (YRT style) -->
+  <section class="hero-scroll" id="top" aria-label="Golden Crust Bakery — fresh this morning">
+    <div class="hero-sticky" id="heroSticky">
+      <div class="hero-photo" id="heroPhoto"><img src="img/hero.jpg" alt="Golden caramel celebration cake with lit candles on a wooden table in the Golden Crust bakery at dawn" fetchpriority="high"></div>
+      <div class="hero-shade" id="heroShade" aria-hidden="true"></div>
+      <div class="hero-copy" id="heroCopy">
         <p class="eyebrow">Baked at dawn &middot; Janakpur</p>
-        <h1 id="hero-title">Fresh cakes, breads &amp; pastries — <em>baked this morning.</em></h1>
+        <h1>Fresh cakes, breads &amp; pastries — <em>baked this morning.</em></h1>
         <p class="lede">Golden Crust Bakery bakes small batches every morning, so what you buy today was in the oven a few hours ago — never yesterday&rsquo;s shelf.</p>
         <div class="hero-ctas">
-          <a class="btn" href="#order">Order a custom cake
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <a class="btn" href="#order">Order a custom cake <span aria-hidden="true">&rarr;</span></a>
           <a class="btn ghost" href="#menu">See today&rsquo;s menu</a>
         </div>
         <p class="hero-note">Custom cakes need <strong>48 hours&rsquo; notice</strong>. Walk-ins welcome for everything else.</p>
       </div>
-      <figure class="hero-art" aria-label="Illustration of a layered celebration cake with candles">
-        <div class="tape" aria-hidden="true">Fresh from the oven &middot; Fresh from the oven &middot; Fresh</div>
-        <svg viewBox="0 0 400 320" role="img" aria-label="Layered celebration cake with three candles">
-          <rect x="0" y="0" width="400" height="320" fill="#FDE68A" rx="18"/>
-          <ellipse cx="200" cy="272" rx="150" ry="18" fill="#FCD34D"/>
-          <g>
-            <rect x="95" y="215" width="210" height="55" rx="8" fill="#92400E"/>
-            <rect x="95" y="215" width="210" height="14" rx="7" fill="#B45309"/>
-            <rect x="112" y="168" width="176" height="48" rx="8" fill="#FEF3C7"/>
-            <rect x="112" y="168" width="176" height="12" rx="6" fill="#FDE68A"/>
-            <rect x="130" y="124" width="140" height="44" rx="8" fill="#D97706"/>
-            <rect x="130" y="124" width="140" height="11" rx="5" fill="#F59E0B"/>
-            <g fill="#DC2626"><circle cx="140" cy="140" r="5"/><circle cx="200" cy="138" r="5"/><circle cx="260" cy="140" r="5"/></g>
-            <g fill="#16A34A"><circle cx="170" cy="146" r="4"/><circle cx="230" cy="146" r="4"/></g>
-            <g stroke="#78350F" stroke-width="3" stroke-linecap="round">
-              <line x1="160" y1="124" x2="160" y2="98"/><line x1="200" y1="124" x2="200" y2="92"/><line x1="240" y1="124" x2="240" y2="98"/>
-            </g>
-            <g fill="#F59E0B"><ellipse cx="160" cy="90" rx="6" ry="10"/><ellipse cx="200" cy="84" rx="6" ry="10"/><ellipse cx="240" cy="90" rx="6" ry="10"/></g>
-            <path d="M95 236 q15 10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#FEF3C7" stroke-width="5" stroke-linecap="round"/>
-          </g>
-          <g fill="#92400E" opacity=".9"><circle cx="52" cy="60" r="4"/><circle cx="348" cy="52" r="4"/><circle cx="330" cy="96" r="3"/><circle cx="66" cy="110" r="3"/></g>
-        </svg>
-        <figcaption>Today&rsquo;s celebration cake — baked to order</figcaption>
-      </figure>
+      <p class="scroll-cue" id="scrollCue">Scroll <span aria-hidden="true">&darr;</span></p>
     </div>
   </section>
 
-  <!-- PROOF -->
+  <!-- PROOF / COUNTING STATS -->
   <div class="proof" aria-label="Bakery at a glance">
-    <div class="wrap proof-grid">
-      <div><b>40+</b><span>bakes out of the oven every morning</span></div>
-      <div><b>5:00 AM</b><span>first batch, seven days a week</span></div>
-      <div><b>200+</b><span>custom cakes delivered for Janakpur events</span></div>
+    <div class="proof-grid">
+      <div><b><span class="ticker" data-target="40">0</span>+</b><span>bakes out of the oven every morning</span></div>
+      <div><b><span class="ticker" data-target="5">0</span>:00 AM</b><span>first batch, seven days a week</span></div>
+      <div><b><span class="ticker" data-target="200">0</span>+</b><span>custom cakes delivered for Janakpur events</span></div>
+      <div><b><span class="ticker" data-target="18">0</span></b><span>cakes, breads &amp; pastries on the menu</span></div>
     </div>
   </div>
 
-  <!-- DAILY FRESH -->
+  <!-- DAILY FRESH — one photo, plain words -->
   <section id="daily" aria-labelledby="daily-title">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Daily fresh</p>
-        <h2 id="daily-title">Out of the oven today</h2>
-        <p>Small batches, baked at dawn. When a tray sells out, it sells out — we bake fresh again tomorrow.</p>
-      </div>
       <div class="fresh-grid">
-        <article class="fresh-card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21v-8a6 6 0 0 1 12 0v8M12 7V4M9 4h6"/></svg></div>
-          <h3>Butter Croissant</h3><p>Flaky, golden, still warm from the 6 AM batch.</p><span class="tag hot">Selling fast</span>
-        </article>
-        <article class="fresh-card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v9h14v-9M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>Milk Bread Loaf</h3><p>Soft, lightly sweet — the everyday loaf for Janakpur homes.</p><span class="tag">Fresh daily</span>
-        </article>
-        <article class="fresh-card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
-          <h3>Cinnamon Roll</h3><p>Swirled with cinnamon sugar, glazed while warm.</p><span class="tag">Fresh daily</span>
-        </article>
-        <article class="fresh-card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2 3-5 4.5-5 8a5 5 0 0 0 10 0c0-3.5-3-5-5-8z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></div>
-          <h3>Egg Tart</h3><p>Crisp shell, silky custard centre. A morning favourite.</p><span class="tag hot">Selling fast</span>
-        </article>
+        <div class="fresh-photo reveal">
+          <img src="img/interior.jpg" alt="Inside Golden Crust Bakery — wooden shelves and a glass counter full of fresh breads, croissants and cakes in warm morning light" loading="lazy">
+        </div>
+        <div class="fresh-copy reveal">
+          <p class="eyebrow">Daily fresh</p>
+          <h2 id="daily-title">Out of the oven today</h2>
+          <p>Small batches, baked at dawn. When a tray sells out, it sells out — we bake fresh again tomorrow.</p>
+          <ul class="fresh-list">
+            <li><b>Baked at 5 AM</b> — first batch in the oven before sunrise, every day.</li>
+            <li><b>Bread at 7 AM &amp; 4 PM</b> — two fresh batches a day, warm loaves morning and evening.</li>
+            <li><b>Eggless on request</b> — eggless, no-nut and less-sweet versions of most cakes.</li>
+            <li><b>Delivery in Janakpur</b> — your cake arrives in one piece, on time. Pay on pickup or delivery.</li>
+          </ul>
+          <a class="btn" href="#menu">See today&rsquo;s menu</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- MENU -->
+  <!-- MENU — FAN DECK -->
   <section id="menu" class="alt" aria-labelledby="menu-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">Menu</p>
-        <h2 id="menu-title">Cakes, breads &amp; pastries</h2>
-        <p>Everyday favourites with sample prices. Custom sizes and flavours are made to order below.</p>
+        <h2 id="menu-title">Deal the menu</h2>
+        <p>Everyday favourites with sample prices. Hover, tap or use the arrows to fan the deck — pick a card to bring it forward, then order it below.</p>
       </div>
-      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      <div class="menu-tabs reveal" role="tablist" aria-label="Menu categories">
         <button role="tab" aria-selected="true" data-cat="cakes" id="tab-cakes">Cakes</button>
         <button role="tab" aria-selected="false" data-cat="breads" id="tab-breads">Breads</button>
         <button role="tab" aria-selected="false" data-cat="pastries" id="tab-pastries">Pastries</button>
       </div>
-      <div class="menu-grid" id="menu-grid" role="tabpanel" aria-labelledby="tab-cakes"></div>
-      <p class="sample-note"><strong>All prices on this page are SAMPLE prices</strong> for this demo website — they are not the bakery&rsquo;s real prices. Final price is confirmed when you order.</p>
+      <p class="fan-hint reveal">Hover or tap the deck to fan it out &middot; tap a card to bring it to the front &middot; <b>swipe or use &larr; &rarr;</b> to move through the deck</p>
+      <div class="fan-stage reveal" id="fanStage" tabindex="0" role="listbox" aria-label="Menu cards — use left and right arrow keys to move through the deck" aria-describedby="fanStatus"></div>
+      <div class="fan-controls reveal">
+        <button class="fan-btn" id="fanPrev" aria-label="Previous card">&#8249;</button>
+        <button class="fan-deal" id="fanDeal" aria-pressed="false">Fan the deck</button>
+        <button class="fan-btn" id="fanNext" aria-label="Next card">&#8250;</button>
+      </div>
+      <p class="fan-status" id="fanStatus" aria-live="polite"></p>
+      <p class="sample-note reveal"><strong>All prices on this page are SAMPLE prices</strong> for this demo website — they are not the bakery&rsquo;s real prices. Final price is confirmed when you order.</p>
+    </div>
+  </section>
+
+  <!-- FROM THE OVEN — simple photo grid -->
+  <section id="bakes" aria-labelledby="bakes-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">From the oven</p>
+        <h2 id="bakes-title">Straight out of the oven</h2>
+        <p>A look at the trays — cakes, breads and pastries, baked this morning.</p>
+      </div>
+      <div class="bakes-grid">
+        <figure class="reveal"><img src="img/hero.jpg" alt="Golden caramel celebration cake with lit candles on a wooden table" loading="lazy"><figcaption>Celebration cake<span>Caramel drip &amp; candles</span></figcaption></figure>
+        <figure class="reveal"><img src="img/cake-fruit.jpg" alt="Fresh fruit cake topped with strawberries, kiwi, mango and blueberries" loading="lazy"><figcaption>Fresh Fruit Cake<span>Seasonal fruit &amp; cream</span></figcaption></figure>
+        <figure class="reveal"><img src="img/cake-chocolate.jpg" alt="Chocolate truffle layer cake with glossy ganache" loading="lazy"><figcaption>Chocolate Truffle Cake<span>Ganache &amp; cocoa dust</span></figcaption></figure>
+        <figure class="reveal"><img src="img/pastry-croissant.jpg" alt="Golden butter croissants steaming on a baking tray" loading="lazy"><figcaption>Butter Croissants<span>Still warm at 6 AM</span></figcaption></figure>
+        <figure class="reveal"><img src="img/bread-milk.jpg" alt="Golden milk bread loaf, sliced to show a soft crumb" loading="lazy"><figcaption>Milk Bread Loaf<span>The everyday loaf</span></figcaption></figure>
+        <figure class="reveal"><img src="img/pastry-cinnamon.jpg" alt="Cinnamon rolls with white glaze dripping down the sides" loading="lazy"><figcaption>Cinnamon Rolls<span>Glazed while warm</span></figcaption></figure>
+        <figure class="reveal"><img src="img/baker.jpg" alt="Baker in a cream apron kneading dough at dawn" loading="lazy"><figcaption>Baked by hand<span>Kneaded at dawn</span></figcaption></figure>
+        <figure class="reveal"><img src="img/cake-redvelvet.jpg" alt="Red velvet cake with cream-cheese frosting, one slice cut" loading="lazy"><figcaption>Red Velvet Cake<span>Cream-cheese frosting</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CAKE -->
+  <section class="alt" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="featured-grid">
+        <div class="featured-photo reveal">
+          <img src="img/cake-chocolate.jpg" alt="Chocolate truffle layer cake with glossy ganache dripping down the sides, dusted with cocoa" loading="lazy">
+        </div>
+        <div class="featured-copy reveal">
+          <p class="eyebrow">Most ordered</p>
+          <h2 id="featured-title">The cake Janakpur keeps coming back for.</h2>
+          <p>Our chocolate truffle cake — dark chocolate sponge, ganache layers, cocoa dust. It is the cake most birthday orders start with, and the one regulars ask for by name.</p>
+          <ul class="featured-list">
+            <li><b>Dark chocolate sponge</b> — baked the morning of your day, never the day before.</li>
+            <li><b>Ganache layers</b> — rich, glossy, and not too sweet.</li>
+            <li><b>Any size, 1 lb up</b> — with a message piped on top, free.</li>
+          </ul>
+          <p class="featured-price">NPR 1,200 <small>for 1 lb &middot; SAMPLE PRICE</small></p>
+          <a class="btn" href="#order" id="featuredOrderBtn">Order this cake <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- HOW IT WORKS -->
   <section aria-labelledby="how-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">How ordering works</p>
         <h2 id="how-title">Three steps to your cake</h2>
       </div>
       <div class="steps">
-        <article class="step"><p class="num">01</p><h3>Pick your cake</h3><p>Choose a flavour and size — chocolate, vanilla, red velvet, fruit or black forest, from 1 lb up.</p></article>
-        <article class="step"><p class="num">02</p><h3>Tell us the details</h3><p>Date, message on the cake, and any flavour or allergy notes. We confirm by phone within a few hours.</p></article>
-        <article class="step"><p class="num">03</p><h3>Pick up or delivery</h3><p>Collect at the shop or get it delivered in Janakpur. Pay on pickup or delivery.</p></article>
+        <article class="step reveal"><p class="num">01</p><h3>Pick your cake</h3><p>Choose a flavour and size — chocolate, vanilla, red velvet, fruit or black forest, from 1 lb up. The price updates live as you pick.</p></article>
+        <article class="step reveal"><p class="num">02</p><h3>Tell us the details</h3><p>Date, message on the cake, and any flavour or allergy notes. We confirm by phone within a few hours.</p></article>
+        <article class="step reveal"><p class="num">03</p><h3>Pick up or delivery</h3><p>Collect at the shop or get it delivered in Janakpur. Pay on pickup or delivery.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="alt" id="reviews" aria-label="Customer reviews">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="eyebrow">What Janakpur says</p>
+        <h2>Regulars keep the receipts.</h2>
+        <p>What people say after they taste it. Reviews below are samples written for this demo.</p>
+      </div>
+    </div>
+    <div class="t-marquee" aria-label="Customer testimonial marquee">
+      <div class="t-track" id="tTrack">
+        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;The croissants are still warm at 7 in the morning. I plan my walk around this bakery now.&rdquo;</blockquote><figcaption><b>Aasha S.</b> &middot; Janakpur</figcaption></figure>
+        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Ordered a black forest cake for my daughter&rsquo;s birthday. It looked like the photo and tasted even better.&rdquo;</blockquote><figcaption><b>Rohan M.</b> &middot; Janakpur</figcaption></figure>
+        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;The milk bread is the one my kids actually finish. Soft, fresh, and gone by evening.&rdquo;</blockquote><figcaption><b>Priya K.</b> &middot; Janakpur</figcaption></figure>
+        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Eggless red velvet for my mother — they got it exactly right, and delivered it on time.&rdquo;</blockquote><figcaption><b>Sanjay T.</b> &middot; Dhanusha</figcaption></figure>
+        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Best cinnamon roll in Janakpur. The glaze is still warm when you bite in.&rdquo;</blockquote><figcaption><b>Meena R.</b> &middot; Janakpur</figcaption></figure>
       </div>
     </div>
   </section>
 
   <!-- CUSTOM CAKE ORDER -->
-  <section id="order" class="alt" aria-labelledby="order-title">
+  <section id="order" aria-labelledby="order-title">
     <div class="wrap">
-      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+      <div class="sec-head center reveal">
         <p class="eyebrow">Custom cake order</p>
         <h2 id="order-title">Order a cake made for your day</h2>
-        <p>Birthdays, weddings, anniversaries, pasni — tell us what you need and we&rsquo;ll bake it. Please order at least 48 hours ahead.</p>
+        <p>Birthdays, weddings, anniversaries, pasni — tell us what you need and we&rsquo;ll bake it. Please order at least 48 hours ahead. The price updates live as you choose.</p>
       </div>
-      <div class="order-box">
+      <div class="order-box reveal">
         <ol class="progress" aria-label="Order progress">
           <li class="on" id="bar-1"></li><li id="bar-2"></li><li id="bar-3"></li>
         </ol>
         <form id="cake-form" novalidate>
           <!-- Step 1 -->
           <div class="form-step active" data-step="1">
-            <h3>Step 1 — Pick your cake</h3>
+            <h3>Step 1 — Pick your cake &amp; see the price</h3>
             <fieldset class="field" style="border:0">
-              <legend style="font-weight:700;margin-bottom:8px">Flavour</legend>
+              <legend style="font-weight:700;margin-bottom:8px">Flavour <span class="hint">(price shown is the 1 lb base)</span></legend>
               <div class="radio-grid" id="flavour-grid">
-                <label class="radio-card"><input type="radio" name="flavour" value="Chocolate Truffle" checked><b>Chocolate Truffle</b><span>Rich &amp; classic</span></label>
-                <label class="radio-card"><input type="radio" name="flavour" value="Vanilla Buttercream"><b>Vanilla Buttercream</b><span>Light &amp; sweet</span></label>
-                <label class="radio-card"><input type="radio" name="flavour" value="Black Forest"><b>Black Forest</b><span>Cherry &amp; cream</span></label>
-                <label class="radio-card"><input type="radio" name="flavour" value="Red Velvet"><b>Red Velvet</b><span>Cream-cheese frost</span></label>
-                <label class="radio-card"><input type="radio" name="flavour" value="Fresh Fruit"><b>Fresh Fruit</b><span>Seasonal fruit</span></label>
-                <label class="radio-card"><input type="radio" name="flavour" value="Butterscotch"><b>Butterscotch</b><span>Caramel crunch</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Chocolate Truffle" data-base="1200" checked><b>Chocolate Truffle</b><span>Rich &amp; classic</span><span class="base-price">NPR 1,200</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Vanilla Buttercream" data-base="950"><b>Vanilla Buttercream</b><span>Light &amp; sweet</span><span class="base-price">NPR 950</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Black Forest" data-base="1100"><b>Black Forest</b><span>Cherry &amp; cream</span><span class="base-price">NPR 1,100</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Red Velvet" data-base="1350"><b>Red Velvet</b><span>Cream-cheese frost</span><span class="base-price">NPR 1,350</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Fresh Fruit" data-base="1250"><b>Fresh Fruit</b><span>Seasonal fruit</span><span class="base-price">NPR 1,250</span></label>
+                <label class="radio-card"><input type="radio" name="flavour" value="Butterscotch" data-base="1150"><b>Butterscotch</b><span>Caramel crunch</span><span class="base-price">NPR 1,150</span></label>
               </div>
             </fieldset>
             <div class="field">
               <label for="size">Size</label>
               <select id="size" name="size">
-                <option value="1 lb — serves 6–8">1 lb — serves 6–8</option>
-                <option value="2 lb — serves 12–16" selected>2 lb — serves 12–16</option>
-                <option value="3 lb — serves 18–24">3 lb — serves 18–24</option>
-                <option value="5 lb — serves 30+">5 lb — serves 30+</option>
+                <option value="1" selected>1 lb — serves 6–8</option>
+                <option value="2">2 lb — serves 12–16</option>
+                <option value="3">3 lb — serves 18–24</option>
+                <option value="5">5 lb — serves 30+</option>
               </select>
             </div>
-            <div class="form-nav"><span></span><button type="button" class="btn" data-next="2">Continue
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+            <fieldset class="field" style="border:0">
+              <legend style="font-weight:700;margin-bottom:8px">Extras <span class="hint">(optional)</span></legend>
+              <div class="extras-grid">
+                <label class="check-card"><input type="checkbox" id="x-layer" value="400"><span><b>Extra layer</b><span>One more sponge layer</span></span><span class="x-price">+ NPR 400</span></label>
+                <label class="check-card"><input type="checkbox" id="x-topper" value="250"><span><b>Custom topper</b><span>Name or number topper</span></span><span class="x-price">+ NPR 250</span></label>
+                <label class="check-card"><input type="checkbox" id="x-eggless" value="200"><span><b>Eggless</b><span>Baked without egg</span></span><span class="x-price">+ NPR 200</span></label>
+                <label class="check-card"><input type="checkbox" id="x-delivery" value="150"><span><b>Delivery in Janakpur</b><span>To your door, on time</span></span><span class="x-price">+ NPR 150</span></label>
+              </div>
+            </fieldset>
+            <div class="price-box" id="priceBox" aria-live="polite">
+              <div class="pb-row"><span id="pbFlavour">Chocolate Truffle — 1 lb</span><span id="pbBase">NPR 1,200</span></div>
+              <div class="pb-row" id="pbExtrasRow" hidden><span>Extras</span><span id="pbExtras">NPR 0</span></div>
+              <div class="pb-row total"><span>Estimated total</span><span id="pbTotal">NPR 1,200</span></div>
+              <p class="pb-note">SAMPLE price — the bakery confirms the final price by phone.</p>
+            </div>
+            <div class="form-nav"><span></span><button type="button" class="btn" data-next="2">Continue <span aria-hidden="true">&rarr;</span></button></div>
           </div>
           <!-- Step 2 -->
           <div class="form-step" data-step="2">
@@ -387,8 +562,7 @@ body{padding-bottom:66px}
               <label for="notes">Flavour or allergy notes <span class="hint">(optional)</span></label>
               <textarea id="notes" name="notes" rows="3" placeholder="e.g. eggless, no nuts, less sweet"></textarea>
             </div>
-            <div class="form-nav"><button type="button" class="btn ghost" data-prev="1">Back</button><button type="button" class="btn" data-next="3">Continue
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+            <div class="form-nav"><button type="button" class="btn ghost" data-prev="1">Back</button><button type="button" class="btn" data-next="3">Continue <span aria-hidden="true">&rarr;</span></button></div>
           </div>
           <!-- Step 3 -->
           <div class="form-step" data-step="3">
@@ -426,17 +600,17 @@ body{padding-bottom:66px}
   </section>
 
   <!-- VISIT -->
-  <section id="visit" aria-labelledby="visit-title">
+  <section id="visit" class="alt" aria-labelledby="visit-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">Visit us</p>
         <h2 id="visit-title">Find us in Janakpur</h2>
-        <p>Drop by for warm bread in the morning or a slice of cake in the afternoon.</p>
+        <p>Drop by for warm bread in the morning or a slice of cake in the afternoon. <strong>Call to confirm</strong> before visiting — hours can change on festival days.</p>
       </div>
       <div class="visit-grid">
-        <div>
+        <div class="reveal">
           <table class="hours">
-            <caption style="text-align:left;font-weight:800;padding-bottom:8px">Opening hours</caption>
+            <caption style="text-align:left;font-weight:800;padding-bottom:8px">Opening hours — call to confirm</caption>
             <tbody>
               <tr><th scope="row">Sunday – Friday</th><td>7:00 AM – 8:00 PM</td></tr>
               <tr><th scope="row">Saturday</th><td>7:00 AM – 9:00 PM</td></tr>
@@ -444,7 +618,7 @@ body{padding-bottom:66px}
             </tbody>
           </table>
         </div>
-        <div class="contact-card">
+        <div class="contact-card reveal">
           <h3>Contact</h3>
           <p>Call or message us to order, or just ask what&rsquo;s fresh today.</p>
           <ul class="contact-list">
@@ -456,6 +630,18 @@ body{padding-bottom:66px}
               <div><div class="lbl">Best time to visit</div><span>7–10 AM for warm bread &amp; pastries</span></div></li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" aria-label="Order now">
+    <div class="wrap center reveal">
+      <h2>Baked this morning. Gone by evening.</h2>
+      <p style="max-width:520px;margin:12px auto 26px">Come early for warm bread, or order your cake now — 48 hours is all we need.</p>
+      <div class="hero-ctas" style="justify-content:center;margin-bottom:0">
+        <a class="btn" href="#order">Order a custom cake <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost-on-photo" href="tel:+97798XXXXXXXX">Call 98XXXXXXXX</a>
       </div>
     </div>
   </section>
@@ -489,91 +675,310 @@ body{padding-bottom:66px}
 <script>
 (function(){
   "use strict";
-  /* ---- Menu data (SAMPLE prices, NPR) ---- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function clamp(v, a, b){ return Math.min(Math.max(v, a), b); }
+  function npr(n){ return "NPR " + n.toLocaleString("en-IN"); }
+
+  /* Header height -> --hdr (used by the sticky hero frame) */
+  var header = document.getElementById("siteHeader");
+  function setHdr(){ document.documentElement.style.setProperty("--hdr", header.offsetHeight + "px"); }
+  setHdr();
+  window.addEventListener("resize", setHdr);
+
+  /* ============ SCROLL HERO (YRT style) ============ */
+  var hero = document.querySelector(".hero-scroll");
+  if (hero && !reduceMotion) {
+    hero.classList.add("is-scroll");
+    var sticky = document.getElementById("heroSticky");
+    var photoImg = document.querySelector("#heroPhoto img");
+    var copy = document.getElementById("heroCopy");
+    var shade = document.getElementById("heroShade");
+    var cue = document.getElementById("scrollCue");
+    var ticking = false;
+    function updateHero(){
+      ticking = false;
+      var rect = hero.getBoundingClientRect();
+      var total = hero.offsetHeight - window.innerHeight;
+      var p = total > 0 ? clamp(-rect.top / total, 0, 1) : 1;
+      photoImg.style.transform = "scale(" + (1.02 + p * 0.16).toFixed(3) + ") translateY(" + (p * 24).toFixed(1) + "px)";
+      copy.style.transform = "translateY(" + (-p * 70).toFixed(1) + "px)";
+      copy.style.opacity = String(1 - clamp((p - 0.55) / 0.45, 0, 1) * 0.9);
+      shade.style.opacity = String(0.55 + p * 0.45);
+      cue.style.opacity = String(1 - clamp(p / 0.15, 0, 1));
+    }
+    function requestHero(){ if (!ticking) { ticking = true; requestAnimationFrame(updateHero); } }
+    window.addEventListener("scroll", requestHero, {passive:true});
+    window.addEventListener("resize", requestHero);
+    updateHero();
+  }
+
+  /* ============ SCROLL REVEALS (gentle fade) ============ */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ============ NUMBER TICKERS ============ */
+  function animateTicker(el){
+    var target = parseInt(el.getAttribute("data-target"), 10);
+    if (reduceMotion) { el.textContent = target.toLocaleString("en-IN"); return; }
+    var start = null, dur = 1600;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var tickers = document.querySelectorAll(".ticker");
+  if ("IntersectionObserver" in window) {
+    var tio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { animateTicker(e.target); tio.unobserve(e.target); } });
+    }, {threshold:.5});
+    tickers.forEach(function(el){ tio.observe(el); });
+  } else { tickers.forEach(animateTicker); }
+
+  /* ============ TESTIMONIAL MARQUEE: duplicate content for a seamless loop (the one marquee) ============ */
+  var tt = document.getElementById("tTrack");
+  if (tt) { tt.innerHTML += tt.innerHTML; }
+
+  /* ============ MENU DATA (SAMPLE prices, NPR — kept exactly from v1) ============ */
   var MENU = {
     cakes: [
-      {name:"Chocolate Truffle Cake", desc:"Dark chocolate sponge, ganache layers, cocoa dust.", price:"NPR 1,200", serve:"1 lb"},
-      {name:"Vanilla Buttercream Cake", desc:"Classic vanilla sponge with silky buttercream.", price:"NPR 950", serve:"1 lb"},
-      {name:"Black Forest Cake", desc:"Chocolate, cherry and fresh cream — the party favourite.", price:"NPR 1,100", serve:"1 lb"},
-      {name:"Red Velvet Cake", desc:"Cocoa-red sponge with cream-cheese frosting.", price:"NPR 1,350", serve:"1 lb"},
-      {name:"Fresh Fruit Cake", desc:"Vanilla sponge layered with seasonal fruit and cream.", price:"NPR 1,250", serve:"1 lb"},
-      {name:"Butterscotch Cake", desc:"Caramel sponge with butterscotch crunch and cream.", price:"NPR 1,150", serve:"1 lb"}
+      {name:"Chocolate Truffle Cake", desc:"Dark chocolate sponge, ganache layers, cocoa dust.", price:1200, serve:"1 lb", img:"img/cake-chocolate.jpg", flavour:"Chocolate Truffle"},
+      {name:"Vanilla Buttercream Cake", desc:"Classic vanilla sponge with silky buttercream.", price:950, serve:"1 lb", img:"img/cake-vanilla.jpg", flavour:"Vanilla Buttercream"},
+      {name:"Black Forest Cake", desc:"Chocolate, cherry and fresh cream — the party favourite.", price:1100, serve:"1 lb", img:"img/cake-blackforest.jpg", flavour:"Black Forest"},
+      {name:"Red Velvet Cake", desc:"Cocoa-red sponge with cream-cheese frosting.", price:1350, serve:"1 lb", img:"img/cake-redvelvet.jpg", flavour:"Red Velvet"},
+      {name:"Fresh Fruit Cake", desc:"Vanilla sponge layered with seasonal fruit and cream.", price:1250, serve:"1 lb", img:"img/cake-fruit.jpg", flavour:"Fresh Fruit"},
+      {name:"Butterscotch Cake", desc:"Caramel sponge with butterscotch crunch and cream.", price:1150, serve:"1 lb", img:"img/cake-butterscotch.jpg", flavour:"Butterscotch"}
     ],
     breads: [
-      {name:"Milk Bread Loaf", desc:"Soft, lightly sweet everyday loaf.", price:"NPR 120", serve:"450 g"},
-      {name:"Whole Wheat Loaf", desc:"Hearty whole wheat, baked with jaggery.", price:"NPR 150", serve:"450 g"},
-      {name:"Garlic Bread Stick", desc:"Crusty stick brushed with garlic butter.", price:"NPR 180", serve:"2 pcs"},
-      {name:"Burger Bun", desc:"Soft sesame-topped buns, baked in small batches.", price:"NPR 60", serve:"per pc"},
-      {name:"Fruit Bun", desc:"Sweet bun studded with dried fruit.", price:"NPR 70", serve:"per pc"},
-      {name:"Multigrain Loaf", desc:"Oats, seeds and whole grains — dense and filling.", price:"NPR 200", serve:"450 g"}
+      {name:"Milk Bread Loaf", desc:"Soft, lightly sweet everyday loaf.", price:120, serve:"450 g", img:"img/bread-milk.jpg"},
+      {name:"Whole Wheat Loaf", desc:"Hearty whole wheat, baked with jaggery.", price:150, serve:"450 g", img:"img/bread-wheat.jpg"},
+      {name:"Garlic Bread Stick", desc:"Crusty stick brushed with garlic butter.", price:180, serve:"2 pcs", img:"img/bread-garlic.jpg"},
+      {name:"Burger Bun", desc:"Soft sesame-topped buns, baked in small batches.", price:60, serve:"per pc", img:"img/bread-burger.jpg"},
+      {name:"Fruit Bun", desc:"Sweet bun studded with dried fruit.", price:70, serve:"per pc", img:"img/bread-fruitbun.jpg"},
+      {name:"Multigrain Loaf", desc:"Oats, seeds and whole grains — dense and filling.", price:200, serve:"450 g", img:"img/bread-multigrain.jpg"}
     ],
     pastries: [
-      {name:"Butter Croissant", desc:"Flaky layers, baked golden at 6 AM.", price:"NPR 140", serve:"per pc"},
-      {name:"Cinnamon Roll", desc:"Cinnamon-sugar swirl with warm glaze.", price:"NPR 160", serve:"per pc"},
-      {name:"Egg Tart", desc:"Crisp shell, silky baked custard.", price:"NPR 110", serve:"per pc"},
-      {name:"Chocolate Éclair", desc:"Choux pastry filled with chocolate cream.", price:"NPR 150", serve:"per pc"},
-      {name:"Cheese Danish", desc:"Buttery pastry with a soft cheese centre.", price:"NPR 170", serve:"per pc"},
-      {name:"Muffin — Blueberry", desc:"Soft muffin bursting with blueberries.", price:"NPR 130", serve:"per pc"}
+      {name:"Butter Croissant", desc:"Flaky layers, baked golden at 6 AM.", price:140, serve:"per pc", img:"img/pastry-croissant.jpg"},
+      {name:"Cinnamon Roll", desc:"Cinnamon-sugar swirl with warm glaze.", price:160, serve:"per pc", img:"img/pastry-cinnamon.jpg"},
+      {name:"Egg Tart", desc:"Crisp shell, silky baked custard.", price:110, serve:"per pc", img:"img/pastry-eggtart.jpg"},
+      {name:"Chocolate Éclair", desc:"Choux pastry filled with chocolate cream.", price:150, serve:"per pc", img:"img/pastry-eclair.jpg"},
+      {name:"Cheese Danish", desc:"Buttery pastry with a soft cheese centre.", price:170, serve:"per pc", img:"img/pastry-danish.jpg"},
+      {name:"Muffin — Blueberry", desc:"Soft muffin bursting with blueberries.", price:130, serve:"per pc", img:"img/pastry-muffin.jpg"}
     ]
   };
 
-  /* ---- Menu tabs ---- */
-  var grid = document.getElementById("menu-grid");
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".menu-tabs button"));
-  function render(cat){
-    var items = MENU[cat] || [];
-    grid.innerHTML = items.map(function(it){
-      return '<article class="menu-card"><div class="swatch" aria-hidden="true"></div><h3>' + it.name + '</h3><p>' + it.desc + '</p><div class="row"><span class="price">' + it.price + '<small>SAMPLE PRICE</small></span><span class="serve">' + it.serve + '</span></div></article>';
-    }).join("");
-    tabs.forEach(function(t){
-      var on = t.getAttribute("data-cat") === cat;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      if(on) grid.setAttribute("aria-labelledby", t.id);
-    });
-  }
-  tabs.forEach(function(t){ t.addEventListener("click", function(){ render(t.getAttribute("data-cat")); }); });
-  render("cakes");
+  /* ============ FAN DECK (21st.dev id 43807 — "card deal") ============ */
+  /* Rest: tidy pile. Hover/focus/tap: fans into an arc. Click a card: it comes to the front and enlarges.
+     Swipe, click, arrow keys and the prev/next buttons all move the same active index. */
+  var fanStage = document.getElementById("fanStage");
+  var fanStatus = document.getElementById("fanStatus");
+  var fanDealBtn = document.getElementById("fanDeal");
+  var fanCards = [];
+  var fanCat = "cakes";
+  var fanActive = 0;
+  var fanFanned = false;
 
-  /* ---- Order form: 3-step funnel ---- */
+  function fanCardHTML(it, i){
+    var pick = it.flavour
+      ? '<button type="button" class="btn btn-sm pick" data-flavour="' + it.flavour + '">Order this cake</button>'
+      : '<a class="btn ghost btn-sm pick" href="tel:+97798XXXXXXXX">Call to order</a>';
+    return '<article class="fan-card" role="option" tabindex="0" aria-selected="false" data-i="' + i + '">' +
+      '<img src="' + it.img + '" alt="' + it.name + '" loading="lazy">' +
+      '<div class="fan-body"><h3>' + it.name + '</h3><p>' + it.desc + '</p>' +
+      '<div class="row"><span class="price">' + npr(it.price) + '<small>SAMPLE PRICE</small></span><span class="serve">' + it.serve + '</span></div>' +
+      pick + '</div></article>';
+  }
+  function fanLayout(){
+    if (!fanCards.length) return;
+    var n = fanCards.length;
+    var cardW = fanCards[0].offsetWidth || 252;
+    var stageW = fanStage.clientWidth || 360;
+    /* Spread sized to the stage AND to the active card, so the fanned arc fits: the
+       farthest card on either side must stay inside the stage. */
+    var maxOff = Math.max(fanActive, n - 1 - fanActive);
+    var spread = clamp((stageW / 2 - cardW * 0.58) / Math.max(1, maxOff), 12, 64);
+    fanCards.forEach(function(card, i){
+      var off = i - fanActive;
+      var a = Math.abs(off);
+      var tx, ty, rot, scale, z;
+      if (fanFanned) {
+        tx = off * spread;
+        ty = Math.pow(a, 1.4) * 11;
+        rot = off * 7;
+        scale = (i === fanActive) ? 1.1 : 1 - Math.min(0.16, a * 0.05);
+      } else {
+        tx = off * 7;
+        ty = a * 2;
+        rot = off * 2.2;
+        scale = (i === fanActive) ? 1.05 : 1 - Math.min(0.06, a * 0.02);
+      }
+      z = 20 - a;
+      if (i === fanActive) z = 40;
+      card.style.transform = "translateX(-50%) translateX(" + tx.toFixed(1) + "px) translateY(" + ty.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
+      card.style.zIndex = String(z);
+      card.classList.toggle("active", i === fanActive);
+      card.setAttribute("aria-selected", i === fanActive ? "true" : "false");
+    });
+    var cur = MENU[fanCat][fanActive];
+    if (cur) fanStatus.textContent = "Card " + (fanActive + 1) + " of " + n + " — " + cur.name + ", " + npr(cur.price) + " (sample)";
+    fanDealBtn.setAttribute("aria-pressed", fanFanned ? "true" : "false");
+    fanDealBtn.textContent = fanFanned ? "Stack the deck" : "Fan the deck";
+  }
+  function fanSetActive(i, fan){
+    fanActive = (i + fanCards.length) % fanCards.length;
+    if (typeof fan === "boolean") fanFanned = fan;
+    fanLayout();
+  }
+  function fanRender(cat){
+    fanCat = cat;
+    fanActive = 2; /* start on the middle card so the fan is symmetric */
+    fanFanned = false;
+    fanStage.innerHTML = MENU[cat].map(fanCardHTML).join("");
+    fanCards = Array.prototype.slice.call(fanStage.querySelectorAll(".fan-card"));
+    fanCards.forEach(function(card, i){
+      card.addEventListener("click", function(ev){
+        if (ev.target.closest(".pick")) return; /* the pick button has its own job */
+        if (i === fanActive && fanFanned) { fanFanned = false; fanLayout(); return; }
+        fanSetActive(i, true);
+      });
+      card.addEventListener("keydown", function(ev){
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fanSetActive(i, true); }
+      });
+    });
+    fanLayout();
+  }
+  /* Pick buttons: cakes preselect the flavour in the order form; breads/pastries call to order. */
+  fanStage.addEventListener("click", function(ev){
+    var btn = ev.target.closest("[data-flavour]");
+    if (!btn) return;
+    var radio = document.querySelector('input[name="flavour"][value="' + btn.getAttribute("data-flavour") + '"]');
+    if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change", {bubbles:true})); }
+    document.getElementById("order").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
+  });
+  fanStage.addEventListener("mouseenter", function(){ if (!reduceMotion) { fanFanned = true; fanLayout(); } });
+  fanStage.addEventListener("mouseleave", function(){ if (!reduceMotion) { fanFanned = false; fanLayout(); } });
+  fanStage.addEventListener("focusin", function(){ if (!reduceMotion) { fanFanned = true; fanLayout(); } });
+  fanStage.addEventListener("keydown", function(ev){
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); fanSetActive(fanActive - 1, true); }
+    if (ev.key === "ArrowRight") { ev.preventDefault(); fanSetActive(fanActive + 1, true); }
+  });
+  document.getElementById("fanPrev").addEventListener("click", function(){ fanSetActive(fanActive - 1, true); });
+  document.getElementById("fanNext").addEventListener("click", function(){ fanSetActive(fanActive + 1, true); });
+  fanDealBtn.addEventListener("click", function(){ fanFanned = !fanFanned; fanLayout(); });
+  /* Swipe on the deck */
+  (function(){
+    var sx = null;
+    fanStage.addEventListener("pointerdown", function(ev){ sx = ev.clientX; });
+    fanStage.addEventListener("pointerup", function(ev){
+      if (sx === null) return;
+      var dx = ev.clientX - sx;
+      if (Math.abs(dx) > 50) fanSetActive(fanActive + (dx < 0 ? 1 : -1), true);
+      sx = null;
+    });
+  })();
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".menu-tabs button"));
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      fanRender(t.getAttribute("data-cat"));
+      tabs.forEach(function(x){ x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      fanStage.setAttribute("aria-labelledby", t.id);
+    });
+  });
+  fanRender("cakes");
+  window.addEventListener("resize", fanLayout);
+
+  /* ============ LIVE PRICE CALCULATOR (SAMPLE prices) ============ */
+  /* Base = v1 menu 1 lb price per flavour. Size scales with weight: 1 lb = 1x, 2 lb = 2x, 3 lb = 3x, 5 lb = 5x. */
+  var SIZE_MULT = {"1":1, "2":2, "3":3, "5":5};
+  var SIZE_LABEL = {"1":"1 lb", "2":"2 lb", "3":"3 lb", "5":"5 lb"};
+  var EXTRA_IDS = ["x-layer", "x-topper", "x-eggless", "x-delivery"];
+  function calcPrice(){
+    var flavourInput = document.querySelector('input[name="flavour"]:checked');
+    var flavour = flavourInput ? flavourInput.value : "—";
+    var base = flavourInput ? parseInt(flavourInput.getAttribute("data-base"), 10) : 0;
+    var size = document.getElementById("size").value;
+    var cakePrice = base * (SIZE_MULT[size] || 1);
+    var extras = 0, extraNames = [];
+    EXTRA_IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && el.checked) { extras += parseInt(el.value, 10); extraNames.push(el.closest(".check-card").querySelector("b").textContent); }
+    });
+    return {flavour:flavour, base:base, size:size, cakePrice:cakePrice, extras:extras, extraNames:extraNames, total:cakePrice + extras};
+  }
+  function fmtPrice(p){
+    document.getElementById("pbFlavour").textContent = p.flavour + " — " + SIZE_LABEL[p.size];
+    document.getElementById("pbBase").textContent = npr(p.cakePrice);
+    document.getElementById("pbExtrasRow").hidden = p.extras === 0;
+    document.getElementById("pbExtras").textContent = npr(p.extras);
+    document.getElementById("pbTotal").textContent = npr(p.total);
+    return p;
+  }
+  function updatePrice(){ return fmtPrice(calcPrice()); }
+  document.querySelectorAll('input[name="flavour"]').forEach(function(r){ r.addEventListener("change", updatePrice); });
+  document.getElementById("size").addEventListener("change", updatePrice);
+  EXTRA_IDS.forEach(function(id){ document.getElementById(id).addEventListener("change", updatePrice); });
+  updatePrice();
+
+  /* Featured cake button preselects Chocolate Truffle in the form. */
+  document.getElementById("featuredOrderBtn").addEventListener("click", function(){
+    var radio = document.querySelector('input[name="flavour"][value="Chocolate Truffle"]');
+    if (radio) { radio.checked = true; updatePrice(); }
+  });
+
+  /* ============ ORDER FORM: 3-step funnel ============ */
   var form = document.getElementById("cake-form");
   var steps = Array.prototype.slice.call(document.querySelectorAll(".form-step"));
   var bars = [document.getElementById("bar-1"), document.getElementById("bar-2"), document.getElementById("bar-3")];
-  var current = 1;
+  var currentStep = 1;
   function showStep(n){
-    current = n;
+    currentStep = n;
     steps.forEach(function(s){ s.classList.toggle("active", +s.getAttribute("data-step") === n); });
     bars.forEach(function(b, i){ b.classList.toggle("on", i < n); });
-    var active = document.querySelector('.form-step[data-step="' + n + '"] h3');
-    if(active) active.focus && active.setAttribute("tabindex","-1"), active.focus();
-    if(n === 3) buildSummary();
+    var h = document.querySelector('.form-step[data-step="' + n + '"] h3');
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+    if (n === 3) buildSummary();
   }
   function validDate(v){
-    if(!v) return false;
-    var d = new Date(v + "T00:00:00"), now = new Date(); now.setHours(0,0,0,0);
+    if (!v) return false;
+    var d = new Date(v + "T00:00:00"), now = new Date(); now.setHours(0, 0, 0, 0);
     var min = new Date(now); min.setDate(min.getDate() + 2);
     return d >= min;
   }
   function validPhone(v){ return /^(97|98)\d{8}$/.test(v.replace(/[\s-]/g, "")); }
-  function setInvalid(id, bad){ var f = document.getElementById(id); if(f) f.classList.toggle("invalid", bad); return !bad; }
+  function setInvalid(id, bad){ var f = document.getElementById(id); if (f) f.classList.toggle("invalid", bad); return !bad; }
   function buildSummary(){
-    var flavour = (form.querySelector('input[name="flavour"]:checked') || {}).value || "—";
-    var size = document.getElementById("size").value;
+    var p = calcPrice();
+    var size = document.getElementById("size");
+    var sizeText = size.options[size.selectedIndex].text;
     var date = document.getElementById("date").value || "—";
     var msg = document.getElementById("message").value || "—";
     var fulfil = document.getElementById("fulfil").value;
+    var extrasText = p.extraNames.length ? p.extraNames.join(", ") : "None";
     document.getElementById("order-summary").innerHTML =
-      "<dl><dt>Cake</dt><dd>" + flavour + " — " + size + "</dd>" +
+      "<dl><dt>Cake</dt><dd>" + p.flavour + " — " + sizeText + "</dd>" +
+      "<dt>Extras</dt><dd>" + extrasText + "</dd>" +
       "<dt>Needed on</dt><dd>" + date + "</dd>" +
       "<dt>Message</dt><dd>" + msg + "</dd>" +
-      "<dt>Fulfilment</dt><dd>" + fulfil + "</dd></dl>" +
+      "<dt>Fulfilment</dt><dd>" + fulfil + "</dd>" +
+      "<dt>Estimated total</dt><dd class='sum-total'>" + npr(p.total) + " (sample)</dd></dl>" +
       "<p style='margin:0;font-size:.85rem;color:var(--muted)'>Price confirmed by phone — sample menu prices are shown on the menu above.</p>";
   }
   document.querySelectorAll("[data-next]").forEach(function(b){
     b.addEventListener("click", function(){
       var next = +b.getAttribute("data-next");
-      if(current === 2){
+      if (currentStep === 2) {
         var ok = setInvalid("f-date", !validDate(document.getElementById("date").value));
-        if(!ok) { document.getElementById("date").focus(); return; }
+        if (!ok) { document.getElementById("date").focus(); return; }
       }
       showStep(next);
     });
@@ -585,11 +990,12 @@ body{padding-bottom:66px}
     e.preventDefault();
     var okName = setInvalid("f-name", !document.getElementById("name").value.trim());
     var okPhone = setInvalid("f-phone", !validPhone(document.getElementById("phone").value));
-    if(!okName){ document.getElementById("name").focus(); return; }
-    if(!okPhone){ document.getElementById("phone").focus(); return; }
+    if (!okName) { document.getElementById("name").focus(); return; }
+    if (!okPhone) { document.getElementById("phone").focus(); return; }
     var name = document.getElementById("name").value.trim();
+    var p = calcPrice();
     document.getElementById("success-text").textContent =
-      "Thanks " + name + "! This is a demo — no order was sent. In the real bakery, we would call you shortly to confirm price and details.";
+      "Thanks " + name + "! Your " + p.flavour + " (" + SIZE_LABEL[p.size] + ") is noted at an estimated " + npr(p.total) + " (sample). This is a demo — no order was sent. In the real bakery, we would call you shortly to confirm price and details.";
     form.style.display = "none";
     document.getElementById("form-success").style.display = "block";
     document.querySelector(".progress").style.display = "none";
@@ -599,12 +1005,12 @@ body{padding-bottom:66px}
     form.style.display = "";
     document.getElementById("form-success").style.display = "none";
     document.querySelector(".progress").style.display = "";
+    updatePrice();
     showStep(1);
   });
-  /* Date picker minimum: 2 days ahead */
   var dateInput = document.getElementById("date");
-  var min = new Date(); min.setDate(min.getDate() + 2);
-  dateInput.min = min.toISOString().split("T")[0];
+  var minD = new Date(); minD.setDate(minD.getDate() + 2);
+  dateInput.min = minD.toISOString().split("T")[0];
 })();
 </script>
 </body>
