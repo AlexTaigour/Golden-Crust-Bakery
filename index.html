@@ -124,7 +124,8 @@ header.site .header-cta{display:none}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:55px;justify-content:center}
 .hero-note{margin-top:21px;font-size:.8125rem;color:var(--muted)}
 .hero-note strong{color:var(--primary-700)}
-.scroll-cue{display:block;margin:34px auto 0;color:var(--primary-700);font-size:.8125rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-align:center;animation:bob 2.2s ease-in-out infinite}
+.scroll-cue{position:fixed;left:0;right:0;bottom:21px;z-index:110;margin:0;color:var(--primary-700);font-size:.8125rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-align:center;animation:bob 2.2s ease-in-out infinite;pointer-events:none}
+@media(max-width:819px){.scroll-cue{bottom:82px}}
 .scroll-cue span{display:block;font-size:1rem;line-height:1;margin-top:2px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 /* Small screens: the floating cards stop floating — they become a tidy row
@@ -333,6 +334,7 @@ footer.site{padding-bottom:110px}
   .fan-stage{height:auto;overflow-x:auto;display:flex;gap:14px;padding:6px 4px 18px;scroll-snap-type:x mandatory}
   .fan-card{position:static;flex:0 0 252px;transform:none!important;box-shadow:var(--shadow-sm)}
   .fan-controls{display:none}
+  .scroll-cue{display:none}
 }
 </style>
 </head>
