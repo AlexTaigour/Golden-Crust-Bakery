@@ -26,7 +26,7 @@
   --radius:14px; --radius-lg:22px;
   --font-display:'Playfair Display SC', Georgia, 'Times New Roman', serif;
   --font-body:'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --max:1120px; --hdr:64px;
+  --max:1120px;
   --shadow-sm:0 2px 10px rgba(69,26,3,.08);
   --shadow-md:0 10px 30px rgba(69,26,3,.14);
   --shadow-lg:0 24px 60px rgba(69,26,3,.22);
@@ -69,12 +69,22 @@ nav.main a{font-weight:700;font-size:1rem;color:var(--primary-800);text-decorati
 nav.main a:hover{background:var(--primary-200)}
 header.site .header-cta{display:none}
 @media(min-width:900px){header.site .header-cta{display:inline-flex}}
-/* Small screens: nav stays one compact, horizontally scrollable row (never a tall stack). */
+/* Mobile menu button (hidden on desktop). */
+.menu-btn{display:none;align-items:center;gap:8px;background:transparent;border:2px solid var(--primary-300);border-radius:10px;padding:8px 13px;font-family:var(--font-body);font-weight:800;font-size:1rem;color:var(--primary-800);cursor:pointer}
+.menu-btn:hover{background:var(--primary-100)}
+.menu-btn .bars{display:flex;flex-direction:column;gap:4px;width:21px}
+.menu-btn .bars i{display:block;height:2px;background:var(--primary-800);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+/* Small screens: nav is a dropdown panel under the header, opened by the menu button. */
 @media(max-width:819px){
   .header-in{gap:13px;padding:8px 13px}
-  nav.main{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  nav.main::-webkit-scrollbar{display:none}
-  nav.main a{padding:8px 13px;white-space:nowrap}
+  .menu-btn{display:inline-flex}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--primary-50);border-bottom:2px solid var(--primary-200);padding:8px 13px 13px;box-shadow:var(--shadow-md)}
+  header.site.open nav.main{display:flex}
+  nav.main a{padding:13px;border-bottom:1px solid var(--primary-100)}
+  nav.main a:last-child{border-bottom:none}
 }
 
 /* ============ Buttons — plain solid colour ============ */
@@ -87,37 +97,46 @@ header.site .header-cta{display:none}
 .btn.ghost-on-photo:hover{background:rgba(255,255,255,.22)}
 .btn-sm{padding:8px 13px;font-size:1rem}
 
-/* ============ Scroll hero (YRT style) — one strong real photo, scroll-following motion ============ */
-/* Default (no JS / reduced motion): a normal full-viewport hero, photo behind the copy. */
-.hero-scroll{position:relative;overflow:hidden;background:var(--primary-900);padding:0}
-.hero-sticky{position:relative;min-height:calc(100svh - var(--hdr));display:flex;align-items:flex-end}
-.hero-photo{position:absolute;inset:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;will-change:transform}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(69,26,3,.22) 0%,rgba(69,26,3,.10) 45%,rgba(69,26,3,.82) 100%)}
-.hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:55px 21px 11vh;will-change:transform,opacity}
-.hero-copy .eyebrow{color:var(--primary-200)}
-.hero-copy h1{font-size:clamp(2.625rem,8vw,4.25rem);color:#fff;margin:13px 0 21px;text-shadow:0 2px 18px rgba(69,26,3,.55);max-width:20ch}
-.hero-copy h1 em{font-style:italic;color:var(--primary-200)}
-.hero-copy p.lede{font-size:clamp(1.25rem,2.6vw,1.625rem);color:#FFF7E6;max-width:43rem;text-shadow:0 1px 10px rgba(69,26,3,.5)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:21px}
-.hero-ctas .btn.ghost{background:rgba(255,251,235,.94);border-color:transparent}
-.hero-note{margin-top:21px;font-size:.8125rem;color:#FDE68A}
-.hero-note strong{color:#fff}
-.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;color:#FFF7E6;font-size:.8125rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-align:center;animation:bob 2.2s ease-in-out infinite}
+/* ============ Hero — Lesson 13, pattern 03 Triloe Services ============
+   Centred headline, one big photo, floating stat cards overlapping the photo
+   edges, flavour pills in a card, one CTA below. No scroll pin, no zoom —
+   the hero is a normal static section, so nothing can vanish mid-scroll. */
+.hero{background:var(--bg);text-align:center}
+.hero-in{max-width:var(--max);margin:0 auto;padding:0 21px}
+.hero-pill{display:inline-block;font-size:.8125rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-700);background:var(--surface);border:2px solid var(--primary-200);border-radius:999px;padding:8px 21px}
+.hero h1{font-size:clamp(2.625rem,8vw,4.25rem);margin:21px auto 13px;max-width:21ch}
+.hero h1 em{font-style:italic;color:var(--primary-600)}
+.hero .lede{font-size:clamp(1.25rem,2.6vw,1.625rem);color:var(--muted);max-width:34rem;margin:0 auto 34px}
+.hero-media{position:relative;max-width:var(--max);margin:0 auto;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
+.hero-media>img{width:100%;aspect-ratio:1.618/1;object-fit:cover;object-position:center 42%;border-radius:var(--radius-lg)}
+.hero-stat{position:absolute;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:13px 21px;text-align:left;max-width:210px}
+.hero-stat b{display:block;font-family:var(--font-display);font-size:1.625rem;line-height:1.1;color:var(--primary-800)}
+.hero-stat span{font-size:.8125rem;color:var(--muted);line-height:1.35}
+.hero-stat.dark{background:var(--primary-900);max-width:230px}
+.hero-stat.dark b{color:var(--primary-200)}
+.hero-stat.dark span{color:var(--primary-100)}
+.hero-stat.s1{left:-13px;top:34px}
+.hero-stat.s2{left:-8px;bottom:89px}
+.hero-stat.s3{right:-13px;top:55px}
+.hero-pills{position:absolute;right:21px;bottom:-21px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:13px 21px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px}
+.hero-pills a{font-weight:800;font-size:.8125rem;color:var(--primary-800);text-decoration:none;background:var(--primary-100);border:1px solid var(--primary-200);border-radius:999px;padding:8px 13px;white-space:nowrap}
+.hero-pills a:hover{background:var(--primary-200)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:55px;justify-content:center}
+.hero-note{margin-top:21px;font-size:.8125rem;color:var(--muted)}
+.hero-note strong{color:var(--primary-700)}
+.scroll-cue{display:block;margin:34px auto 0;color:var(--primary-700);font-size:.8125rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-align:center;animation:bob 2.2s ease-in-out infinite}
 .scroll-cue span{display:block;font-size:1rem;line-height:1;margin-top:2px}
-@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
-/* JS + motion allowed: scroll-driven hero (170svh, sticky frame, photo zooms + copy lifts away). */
-.hero-scroll.is-scroll{height:170svh;padding:0}
-.hero-scroll.is-scroll .hero-sticky{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
-
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ============ Proof stats — number tickers ============ */
-.proof{background:var(--primary-800);color:#fff;padding:0}
-.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:21px 13px;padding:34px 21px;text-align:center;max-width:var(--max);margin:0 auto}
-@media(min-width:768px){.proof-grid{grid-template-columns:repeat(4,1fr)}}
-.proof b{display:block;font-family:var(--font-display);font-size:clamp(1.625rem,5vw,2.625rem);line-height:1.1;color:var(--primary-200)}
-.proof span{font-size:.8125rem;opacity:.94}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* Small screens: the floating cards stop floating — they become a tidy row
+   under the photo, so nothing covers the cake and nothing overflows. */
+@media(max-width:819px){
+  .hero-media{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:none;box-shadow:none;border-radius:0}
+  .hero-media>img{grid-column:1/-1;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+  .hero-stat{position:static;max-width:none;padding:13px}
+  .hero-stat b{font-size:1.25rem}
+  .hero-pills{position:static;grid-column:1/-1;max-width:none;bottom:auto;right:auto}
+  .hero-ctas{margin-top:34px}
+}
 
 /* ============ Reveal on scroll (gentle fade + small rise, no blur) ============ */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -174,20 +193,20 @@ header.site .header-cta{display:none}
 .price small{display:block;font-size:.8125rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
 .serve{font-size:.8125rem;color:var(--muted)}
 
-/* ============ Featured cake ============ */
-.featured-grid{display:grid;gap:34px;grid-template-columns:1fr;align-items:center}
-@media(min-width:900px){.featured-grid{grid-template-columns:1.618fr 1fr;gap:55px}}
-.featured-photo{overflow:hidden;box-shadow:var(--shadow-lg)}
+/* ============ Featured cake — one wide card, photo on top, copy below ============
+   Deliberately NOT the fresh split: no side-by-side columns, no checklist.
+   A single "cake of the day" card — photo, words, price and CTA in one place. */
+.featured-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);max-width:900px;margin:0 auto}
 .featured-photo img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
-
-.featured-copy h2{margin:13px 0 21px}
+.featured-copy{padding:34px 21px}
+@media(min-width:768px){.featured-copy{padding:34px 55px}}
+.featured-copy h2{margin:13px 0 13px}
 .featured-copy p{color:var(--muted)}
-.featured-list{list-style:none;margin:21px 0 34px;display:grid;gap:13px}
-.featured-list li{position:relative;padding-left:30px}
-.featured-list li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--primary-500);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
-.featured-list b{color:var(--text-strong)}
-.featured-price{font-size:1.625rem;font-weight:800;color:var(--primary-700);margin-bottom:21px}
-.featured-price small{font-size:.8125rem;color:var(--muted);font-weight:700}
+.featured-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:21px;margin-top:21px}
+.featured-price{font-size:1.625rem;font-weight:800;color:var(--primary-700)}
+.featured-price small{display:block;font-size:.8125rem;color:var(--muted);font-weight:700}
+.featured-sizes{font-size:.8125rem;color:var(--muted);margin-top:13px}
+.featured-sizes strong{color:var(--primary-700)}
 
 /* ============ How it works — 3 steps ============ */
 .steps{display:grid;gap:21px;grid-template-columns:1fr}
@@ -197,15 +216,17 @@ header.site .header-cta{display:none}
 .step h3{margin:13px 0 8px}
 .step p{font-size:1rem;color:var(--muted)}
 
-/* ============ Testimonials marquee ============ */
-.t-marquee{overflow:hidden;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.t-track{display:flex;gap:18px;width:max-content;animation:marquee 46s linear infinite;padding:4px}
-.t-marquee:hover .t-track{animation-play-state:paused}
-.t-card{width:340px;flex:0 0 auto;background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow-sm)}
-.t-card blockquote{font-family:var(--font-display);font-size:1rem;line-height:1.45;color:var(--primary-900);margin:13px 0 21px}
-.t-card figcaption{font-size:.8125rem;color:var(--muted)}
-.t-card figcaption b{color:var(--primary-900)}
-.stars{color:var(--primary-500);letter-spacing:2px;font-size:1rem}
+/* ============ A day at the bakery — bake-day timeline (replaces the testimonial marquee) ============
+   Bakery-specific, not a generic trust block: the day's rhythm, told in five
+   times with small round photos. No marquee, no motion beyond the reveal. */
+.day-grid{display:grid;gap:21px;grid-template-columns:1fr;list-style:none}
+@media(min-width:560px){.day-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.day-grid{grid-template-columns:repeat(5,1fr)}}
+.day-stop{background:var(--surface);border:1px solid var(--neutral-200);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow-sm)}
+.day-stop img{width:55px;height:55px;border-radius:50%;object-fit:cover;margin-bottom:13px}
+.day-stop time{display:block;font-family:var(--font-display);font-size:1.625rem;font-weight:900;color:var(--primary-700);line-height:1.1}
+.day-stop h3{font-size:1.25rem;margin:8px 0}
+.day-stop p{font-size:1rem;color:var(--muted);margin:0}
 
 /* ============ Order form (3-step funnel + live price estimate) ============ */
 .order-box{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);padding:21px;max-width:692px;margin:0 auto;box-shadow:var(--shadow-md)}
@@ -300,17 +321,14 @@ footer.site{padding-bottom:110px}
 @media(min-width:820px){footer.site{padding-bottom:28px}}
 
 @media (max-width:560px){
-  .t-card{width:288px}
   .hero-ctas .btn{flex:1}
-  .scroll-cue{display:none}
-  .hero-copy{padding-bottom:calc(11vh + 66px)}
+  .hero-stat b{font-size:1.1rem}
   .fan-stage{height:500px}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  .t-track{animation:none}
   /* Fan deck becomes a plain scrollable row — no motion needed */
   .fan-stage{height:auto;overflow-x:auto;display:flex;gap:14px;padding:6px 4px 18px;scroll-snap-type:x mandatory}
   .fan-card{position:static;flex:0 0 252px;transform:none!important;box-shadow:var(--shadow-sm)}
@@ -325,46 +343,46 @@ footer.site{padding-bottom:110px}
 <header class="site" id="siteHeader">
   <div class="header-in">
     <a class="wordmark" href="#top" aria-label="Golden Crust Bakery — home">G<span class="o-cake">O</span>LDEN CRUST<small>BAKERY &middot; JANAKPUR</small></a>
-    <nav class="main" aria-label="Main navigation">
+    <nav class="main" id="mainNav" aria-label="Main navigation">
       <a href="#daily">Today&rsquo;s Fresh</a>
       <a href="#menu">Menu</a>
       <a href="#bakes">From the Oven</a>
       <a href="#order">Custom Cake</a>
       <a href="#visit">Visit Us</a>
     </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <a class="btn btn-sm header-cta" href="#order">Order a Cake</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- SCROLL HERO (YRT style) -->
-  <section class="hero-scroll" id="top" aria-label="Golden Crust Bakery — fresh this morning">
-    <div class="hero-sticky" id="heroSticky">
-      <div class="hero-photo" id="heroPhoto"><img src="img/hero.jpg" alt="Golden caramel celebration cake with lit candles on a wooden table in the Golden Crust bakery at dawn" fetchpriority="high"></div>
-      <div class="hero-shade" id="heroShade" aria-hidden="true"></div>
-      <div class="hero-copy" id="heroCopy">
-        <p class="eyebrow">Baked at dawn &middot; Janakpur</p>
-        <h1>Fresh cakes, breads &amp; pastries — <em>baked this morning.</em></h1>
-        <p class="lede">Golden Crust Bakery bakes small batches every morning, so what you buy today was in the oven a few hours ago — never yesterday&rsquo;s shelf.</p>
-        <div class="hero-ctas">
-          <a class="btn" href="#order">Order a custom cake <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn ghost" href="#menu">See today&rsquo;s menu</a>
+  <!-- HERO — Lesson 13, pattern 03 Triloe Services: centred headline, one big
+       photo, floating stat cards, flavour pills, one CTA. No scroll pin. -->
+  <section class="hero" id="top" aria-label="Golden Crust Bakery — fresh this morning">
+    <div class="hero-in">
+      <p class="hero-pill">Baked at dawn &middot; Janakpur</p>
+      <h1>Fresh cakes, breads &amp; pastries — <em>baked this morning.</em></h1>
+      <p class="lede">Golden Crust Bakery bakes small batches every morning, so what you buy today was in the oven a few hours ago — never yesterday&rsquo;s shelf.</p>
+      <div class="hero-media">
+        <img src="img/hero.jpg" alt="Golden caramel celebration cake with lit candles on a wooden table in the Golden Crust bakery at dawn" fetchpriority="high">
+        <div class="hero-stat dark s1"><b>40+</b><span>bakes out of the oven every morning</span></div>
+        <div class="hero-stat s2"><b>5:00 AM</b><span>first batch, seven days a week</span></div>
+        <div class="hero-stat s3"><b>200+</b><span>custom cakes delivered for Janakpur events</span></div>
+        <div class="hero-pills" aria-label="What we bake">
+          <a href="#menu" data-cat="cakes">Cakes</a>
+          <a href="#menu" data-cat="breads">Breads</a>
+          <a href="#menu" data-cat="pastries">Pastries</a>
+          <a href="#order">Custom Cakes</a>
         </div>
-        <p class="hero-note">Custom cakes need <strong>48 hours&rsquo; notice</strong>. Walk-ins welcome for everything else.</p>
       </div>
+      <div class="hero-ctas">
+        <a class="btn" href="#order">Order a custom cake <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="#menu">See today&rsquo;s menu</a>
+      </div>
+      <p class="hero-note">Custom cakes need <strong>48 hours&rsquo; notice</strong>. Walk-ins welcome for everything else.</p>
       <p class="scroll-cue" id="scrollCue">Scroll <span aria-hidden="true">&darr;</span></p>
     </div>
   </section>
-
-  <!-- PROOF / COUNTING STATS -->
-  <div class="proof" aria-label="Bakery at a glance">
-    <div class="proof-grid">
-      <div><b><span class="ticker" data-target="40">0</span>+</b><span>bakes out of the oven every morning</span></div>
-      <div><b><span class="ticker" data-target="5">0</span>:00 AM</b><span>first batch, seven days a week</span></div>
-      <div><b><span class="ticker" data-target="200">0</span>+</b><span>custom cakes delivered for Janakpur events</span></div>
-      <div><b><span class="ticker" data-target="18">0</span></b><span>cakes, breads &amp; pastries on the menu</span></div>
-    </div>
-  </div>
 
   <!-- DAILY FRESH — one photo, plain words -->
   <section id="daily" aria-labelledby="daily-title">
@@ -423,7 +441,7 @@ footer.site{padding-bottom:110px}
         <p>A look at the trays — cakes, breads and pastries, baked this morning.</p>
       </div>
       <div class="bakes-grid">
-        <figure class="reveal"><img src="img/hero.jpg" alt="Golden caramel celebration cake with lit candles on a wooden table" loading="lazy"><figcaption>Celebration cake<span>Caramel drip &amp; candles</span></figcaption></figure>
+        <figure class="reveal"><img src="img/cake-butterscotch.jpg" alt="Butterscotch cake with caramel drizzle and praline crunch" loading="lazy"><figcaption>Butterscotch Cake<span>Caramel drizzle &amp; crunch</span></figcaption></figure>
         <figure class="reveal"><img src="img/cake-fruit.jpg" alt="Fresh fruit cake topped with strawberries, kiwi, mango and blueberries" loading="lazy"><figcaption>Fresh Fruit Cake<span>Seasonal fruit &amp; cream</span></figcaption></figure>
         <figure class="reveal"><img src="img/cake-chocolate.jpg" alt="Chocolate truffle layer cake with glossy ganache" loading="lazy"><figcaption>Chocolate Truffle Cake<span>Ganache &amp; cocoa dust</span></figcaption></figure>
         <figure class="reveal"><img src="img/pastry-croissant.jpg" alt="Golden butter croissants steaming on a baking tray" loading="lazy"><figcaption>Butter Croissants<span>Still warm at 6 AM</span></figcaption></figure>
@@ -435,26 +453,24 @@ footer.site{padding-bottom:110px}
     </div>
   </section>
 
-  <!-- FEATURED CAKE -->
+  <!-- FEATURED CAKE — one wide card: photo on top, words + price + CTA below -->
   <section class="alt" aria-labelledby="featured-title">
     <div class="wrap">
-      <div class="featured-grid">
-        <div class="featured-photo reveal">
+      <article class="featured-card reveal">
+        <div class="featured-photo">
           <img src="img/cake-chocolate.jpg" alt="Chocolate truffle layer cake with glossy ganache dripping down the sides, dusted with cocoa" loading="lazy">
         </div>
-        <div class="featured-copy reveal">
+        <div class="featured-copy">
           <p class="eyebrow">Most ordered</p>
           <h2 id="featured-title">The cake Janakpur keeps coming back for.</h2>
-          <p>Our chocolate truffle cake — dark chocolate sponge, ganache layers, cocoa dust. It is the cake most birthday orders start with, and the one regulars ask for by name.</p>
-          <ul class="featured-list">
-            <li><b>Dark chocolate sponge</b> — baked the morning of your day, never the day before.</li>
-            <li><b>Ganache layers</b> — rich, glossy, and not too sweet.</li>
-            <li><b>Any size, 1 lb up</b> — with a message piped on top, free.</li>
-          </ul>
-          <p class="featured-price">NPR 1,200 <small>for 1 lb &middot; SAMPLE PRICE</small></p>
-          <a class="btn" href="#order" id="featuredOrderBtn">Order this cake <span aria-hidden="true">&rarr;</span></a>
+          <p>Our chocolate truffle cake — dark chocolate sponge, ganache layers, cocoa dust. It is the cake most birthday orders start with, and the one regulars ask for by name. Baked the morning of your day, never the day before.</p>
+          <p class="featured-sizes"><strong>1 lb &middot; 2 lb &middot; 3 lb &middot; 5 lb</strong> — a message piped on top, free.</p>
+          <div class="featured-bottom">
+            <p class="featured-price">NPR 1,200 <small>for 1 lb &middot; SAMPLE PRICE</small></p>
+            <a class="btn" href="#order" id="featuredOrderBtn">Order this cake <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -473,23 +489,21 @@ footer.site{padding-bottom:110px}
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
-  <section class="alt" id="reviews" aria-label="Customer reviews">
+  <!-- A DAY AT THE BAKERY — the day's rhythm, in five times -->
+  <section class="alt" id="day" aria-labelledby="day-title">
     <div class="wrap">
-      <div class="sec-head center reveal">
-        <p class="eyebrow">What Janakpur says</p>
-        <h2>Regulars keep the receipts.</h2>
-        <p>What people say after they taste it. Reviews below are samples written for this demo.</p>
+      <div class="sec-head reveal">
+        <p class="eyebrow">A day at the bakery</p>
+        <h2 id="day-title">From 5 AM to your table</h2>
+        <p>One oven, one morning, one rhythm — this is what a day at Golden Crust looks like.</p>
       </div>
-    </div>
-    <div class="t-marquee" aria-label="Customer testimonial marquee">
-      <div class="t-track" id="tTrack">
-        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;The croissants are still warm at 7 in the morning. I plan my walk around this bakery now.&rdquo;</blockquote><figcaption><b>Aasha S.</b> &middot; Janakpur</figcaption></figure>
-        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Ordered a black forest cake for my daughter&rsquo;s birthday. It looked like the photo and tasted even better.&rdquo;</blockquote><figcaption><b>Rohan M.</b> &middot; Janakpur</figcaption></figure>
-        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;The milk bread is the one my kids actually finish. Soft, fresh, and gone by evening.&rdquo;</blockquote><figcaption><b>Priya K.</b> &middot; Janakpur</figcaption></figure>
-        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Eggless red velvet for my mother — they got it exactly right, and delivered it on time.&rdquo;</blockquote><figcaption><b>Sanjay T.</b> &middot; Dhanusha</figcaption></figure>
-        <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Best cinnamon roll in Janakpur. The glaze is still warm when you bite in.&rdquo;</blockquote><figcaption><b>Meena R.</b> &middot; Janakpur</figcaption></figure>
-      </div>
+      <ol class="day-grid">
+        <li class="day-stop reveal"><img src="img/baker.jpg" alt="Baker kneading dough at dawn" loading="lazy"><time>5:00 AM</time><h3>First batch in</h3><p>Dough kneaded and the first trays in the oven before sunrise.</p></li>
+        <li class="day-stop reveal"><img src="img/bread-milk.jpg" alt="Fresh milk bread loaf, still warm" loading="lazy"><time>7:00 AM</time><h3>Bread out, doors open</h3><p>Warm loaves on the counter as the first customers arrive.</p></li>
+        <li class="day-stop reveal"><img src="img/pastry-croissant.jpg" alt="Butter croissants fresh from the oven" loading="lazy"><time>10:00 AM</time><h3>Pastries &amp; cakes</h3><p>Croissants, tarts and the day&rsquo;s cakes fill the glass counter.</p></li>
+        <li class="day-stop reveal"><img src="img/bread-wheat.jpg" alt="Whole wheat loaf cooling" loading="lazy"><time>4:00 PM</time><h3>Second bread batch</h3><p>Fresh bread again for the evening — warm loaves twice a day.</p></li>
+        <li class="day-stop reveal"><img src="img/interior.jpg" alt="Bakery counter in the evening light" loading="lazy"><time>7:00 PM</time><h3>Last slice of the day</h3><p>Custom cakes go out for delivery; what&rsquo;s left sells out by close.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -679,37 +693,43 @@ footer.site{padding-bottom:110px}
   function clamp(v, a, b){ return Math.min(Math.max(v, a), b); }
   function npr(n){ return "NPR " + n.toLocaleString("en-IN"); }
 
-  /* Header height -> --hdr (used by the sticky hero frame) */
+  /* ============ MOBILE MENU ============ */
   var header = document.getElementById("siteHeader");
-  function setHdr(){ document.documentElement.style.setProperty("--hdr", header.offsetHeight + "px"); }
-  setHdr();
-  window.addEventListener("resize", setHdr);
+  var menuBtn = document.getElementById("menuBtn");
+  var mainNav = document.getElementById("mainNav");
+  if (menuBtn && header) {
+    menuBtn.addEventListener("click", function(){
+      var open = header.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    mainNav.addEventListener("click", function(ev){
+      if (ev.target.closest("a")) { header.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && header.classList.contains("open")) {
+        header.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
+    });
+  }
 
-  /* ============ SCROLL HERO (YRT style) ============ */
-  var hero = document.querySelector(".hero-scroll");
-  if (hero && !reduceMotion) {
-    hero.classList.add("is-scroll");
-    var sticky = document.getElementById("heroSticky");
-    var photoImg = document.querySelector("#heroPhoto img");
-    var copy = document.getElementById("heroCopy");
-    var shade = document.getElementById("heroShade");
-    var cue = document.getElementById("scrollCue");
-    var ticking = false;
-    function updateHero(){
-      ticking = false;
-      var rect = hero.getBoundingClientRect();
-      var total = hero.offsetHeight - window.innerHeight;
-      var p = total > 0 ? clamp(-rect.top / total, 0, 1) : 1;
-      photoImg.style.transform = "scale(" + (1.02 + p * 0.16).toFixed(3) + ") translateY(" + (p * 24).toFixed(1) + "px)";
-      copy.style.transform = "translateY(" + (-p * 70).toFixed(1) + "px)";
-      copy.style.opacity = String(1 - clamp((p - 0.55) / 0.45, 0, 1) * 0.9);
-      shade.style.opacity = String(0.55 + p * 0.45);
-      cue.style.opacity = String(1 - clamp(p / 0.15, 0, 1));
+  /* ============ SCROLL CUE — fades out within the first 25% of hero scroll ============ */
+  /* The hero is a normal static section now (no pin, no zoom), so the cue just
+     fades as the visitor scrolls the first quarter of the hero height. */
+  var hero = document.querySelector(".hero");
+  var cue = document.getElementById("scrollCue");
+  if (hero && cue) {
+    var cueTicking = false;
+    function updateCue(){
+      cueTicking = false;
+      var fade = hero.offsetHeight * 0.25;
+      cue.style.opacity = String(1 - clamp(window.scrollY / fade, 0, 1));
     }
-    function requestHero(){ if (!ticking) { ticking = true; requestAnimationFrame(updateHero); } }
-    window.addEventListener("scroll", requestHero, {passive:true});
-    window.addEventListener("resize", requestHero);
-    updateHero();
+    function requestCue(){ if (!cueTicking) { cueTicking = true; requestAnimationFrame(updateCue); } }
+    window.addEventListener("scroll", requestCue, {passive:true});
+    window.addEventListener("resize", requestCue);
+    updateCue();
   }
 
   /* ============ SCROLL REVEALS (gentle fade) ============ */
@@ -722,32 +742,6 @@ footer.site{padding-bottom:110px}
     }, {threshold:.12});
     revealEls.forEach(function(el){ io.observe(el); });
   }
-
-  /* ============ NUMBER TICKERS ============ */
-  function animateTicker(el){
-    var target = parseInt(el.getAttribute("data-target"), 10);
-    if (reduceMotion) { el.textContent = target.toLocaleString("en-IN"); return; }
-    var start = null, dur = 1600;
-    function step(ts){
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString("en-IN");
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var tickers = document.querySelectorAll(".ticker");
-  if ("IntersectionObserver" in window) {
-    var tio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { animateTicker(e.target); tio.unobserve(e.target); } });
-    }, {threshold:.5});
-    tickers.forEach(function(el){ tio.observe(el); });
-  } else { tickers.forEach(animateTicker); }
-
-  /* ============ TESTIMONIAL MARQUEE: duplicate content for a seamless loop (the one marquee) ============ */
-  var tt = document.getElementById("tTrack");
-  if (tt) { tt.innerHTML += tt.innerHTML; }
 
   /* ============ MENU DATA (SAMPLE prices, NPR — kept exactly from v1) ============ */
   var MENU = {
@@ -892,6 +886,14 @@ footer.site{padding-bottom:110px}
       fanRender(t.getAttribute("data-cat"));
       tabs.forEach(function(x){ x.setAttribute("aria-selected", x === t ? "true" : "false"); });
       fanStage.setAttribute("aria-labelledby", t.id);
+    });
+  });
+  /* Hero flavour pills open the matching menu tab (they are plain anchors to
+     #menu, so they still work with JS off — this just preselects the tab). */
+  document.querySelectorAll(".hero-pills a[data-cat]").forEach(function(pill){
+    pill.addEventListener("click", function(){
+      var tab = document.getElementById("tab-" + pill.getAttribute("data-cat"));
+      if (tab) tab.click();
     });
   });
   fanRender("cakes");
